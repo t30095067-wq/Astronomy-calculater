@@ -1,4 +1,4 @@
-const CACHE_NAME = 'physicscalc-v1';
+const CACHE_NAME = 'astrocalc-v2';
 const APP_SHELL = [
   '/',
   '/offline.html',
@@ -51,7 +51,7 @@ self.addEventListener('activate', (event) => {
       const cacheNames = await caches.keys();
       await Promise.all(
         cacheNames
-          .filter((name) => name.startsWith('physicscalc-') && name !== CACHE_NAME)
+          .filter((name) => (name.startsWith('astrocalc-') || name.startsWith('physicscalc-')) && name !== CACHE_NAME)
           .map((name) => caches.delete(name)),
       );
       await self.clients.claim();

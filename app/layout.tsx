@@ -2,10 +2,10 @@ import type { Metadata, Viewport } from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
-  applicationName: 'PhysicsCalc',
-  title: 'PhysicsCalc — Advanced Physics Calculator',
+  applicationName: 'AstroCalc',
+  title: 'AstroCalc — Astronomy & Physics Learning Lab',
   description:
-    'Solve physics problems step by step: linear motion, projectiles, forces, energy, momentum, circuits, waves, thermodynamics, optics, modern physics and more — with unit conversions for high school and university students.',
+    'Explore the Solar System with planet, gravity, weight, orbit, and escape-speed calculators, plus step-by-step physics tools for students.',
   manifest: '/manifest.webmanifest',
   icons: {
     icon: [
@@ -17,12 +17,12 @@ export const metadata: Metadata = {
   appleWebApp: {
     capable: true,
     statusBarStyle: 'default',
-    title: 'PhysicsCalc',
+    title: 'AstroCalc',
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: '#4f46e5',
+  themeColor: '#171b43',
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

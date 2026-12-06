@@ -45,7 +45,7 @@ export default function PWAInstallButton() {
 
     if ('serviceWorker' in navigator) {
       void navigator.serviceWorker.register('/sw.js').catch((error: unknown) => {
-        console.warn('PhysicsCalc offline support could not be started.', error);
+        console.warn('AstroCalc offline support could not be started.', error);
       });
     }
 
@@ -94,7 +94,7 @@ export default function PWAInstallButton() {
             aria-labelledby="install-title"
             onMouseDown={(event) => event.stopPropagation()}
           >
-            <h2 id="install-title">Install PhysicsCalc</h2>
+            <h2 id="install-title">Install AstroCalc</h2>
             {isIOS ? (
               <p className="sub">
                 In Safari, tap <strong>Share</strong>, then choose <strong>Add to Home Screen</strong>.
