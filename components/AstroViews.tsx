@@ -1,7 +1,7 @@
 'use client';
 
-import { useState, type CSSProperties } from 'react';
-import { PLANETS, type Planet, planetMetrics, weightOnPlanet } from '../lib/astronomy';
+import { useState } from 'react';
+import { PLANETS, PLANET_IMAGES, type Planet, planetMetrics, weightOnPlanet } from '../lib/astronomy';
 
 const formatNumber = (value: number, digits = 2) =>
   new Intl.NumberFormat('en-US', { maximumFractionDigits: digits }).format(value);
@@ -15,44 +15,51 @@ export function HomeView({
 }) {
   return (
     <main className="home-page">
-      <section className="home-welcome">
-        <span className="eyebrow">ASTROCALC LEARNING LAB</span>
-        <h1>What would you like to explore?</h1>
-        <p>Choose a calculator to open its own focused learning space.</p>
+      <section className="home-banner home-banner--welcome" aria-labelledby="welcome-title">
+        <img className="home-banner-image" src="/planets/earth.webp" alt="" fetchPriority="high" />
+        <span className="home-banner-shade" aria-hidden="true" />
+        <div className="home-banner-content">
+          <span className="eyebrow">ASTROCALC LEARNING LAB</span>
+          <h1 id="welcome-title">Welcome to AstroCalc</h1>
+          <p>Explore the universe through astronomy and physics.</p>
+        </div>
       </section>
 
       <section className="launcher-grid" aria-label="Calculator topics">
-        <button className="launcher-card launcher-card--astronomy" type="button" onClick={onAstronomy}>
-          <span className="launch-mark">01 · ASTRONOMY</span>
-          <span className="launcher-card-icon" aria-hidden="true">🪐</span>
-          <h2>Calculate about planets</h2>
-          <p>Choose a world and explore its gravity, weight, escape speed, and orbital year.</p>
-          <span className="launch-cta">Explore planets <span aria-hidden="true">→</span></span>
-          <span className="launcher-art" aria-hidden="true" />
+        <button className="launcher-card home-banner launcher-card--astronomy" type="button" onClick={onAstronomy}>
+          <img className="home-banner-image" src="/planets/saturn.webp" alt="" loading="lazy" />
+          <span className="home-banner-shade" aria-hidden="true" />
+          <span className="home-banner-content">
+            <span className="launch-mark">ASTRONOMY</span>
+            <h2>Calculate about planets</h2>
+            <p>Explore real worlds, their gravity, weight, escape speed, and orbital years.</p>
+            <span className="launch-cta">Explore planets <span aria-hidden="true">→</span></span>
+          </span>
         </button>
 
-        <button className="launcher-card launcher-card--modern" type="button" onClick={() => onPhysics('modern')}>
-          <span className="launch-mark">02 · PHYSICS</span>
-          <span className="launcher-card-icon" aria-hidden="true">⚛️</span>
-          <h2>Modern physics</h2>
-          <p>Relativity, photons, atoms, and quantum ideas.</p>
-          <span className="launch-cta">Open calculations <span aria-hidden="true">→</span></span>
-        </button>
+        <section className="launcher-card home-banner launcher-card--physics" aria-labelledby="physics-banner-title">
+          <img className="home-banner-image" src="/planets/jupiter.webp" alt="" loading="lazy" />
+          <span className="home-banner-shade" aria-hidden="true" />
+          <div className="home-banner-content">
+            <span className="launch-mark">PHYSICS</span>
+            <h2 id="physics-banner-title">Choose a physics lab</h2>
+            <p>Explore modern physics or work with motion and forces.</p>
+            <div className="home-banner-actions">
+              <button type="button" onClick={() => onPhysics('modern')}>Modern physics <span aria-hidden="true">→</span></button>
+              <button type="button" onClick={() => onPhysics('forces')}>Motion &amp; forces <span aria-hidden="true">→</span></button>
+            </div>
+          </div>
+        </section>
 
-        <button className="launcher-card launcher-card--motion" type="button" onClick={() => onPhysics('forces')}>
-          <span className="launch-mark">03 · MECHANICS</span>
-          <span className="launcher-card-icon" aria-hidden="true">⚙️</span>
-          <h2>Motion &amp; forces</h2>
-          <p>Work with movement, acceleration, and Newton’s laws.</p>
-          <span className="launch-cta">Open calculations <span aria-hidden="true">→</span></span>
-        </button>
-
-        <button className="launcher-card launcher-card--gravity" type="button" onClick={() => onPhysics('gravitation')}>
-          <span className="launch-mark">04 · SPACE SCIENCE</span>
-          <span className="launcher-card-icon" aria-hidden="true">🌌</span>
-          <h2>Space &amp; gravity</h2>
-          <p>Explore gravitation, orbits, and escape speed equations.</p>
-          <span className="launch-cta">Open calculations <span aria-hidden="true">→</span></span>
+        <button className="launcher-card home-banner launcher-card--gravity" type="button" onClick={() => onPhysics('gravitation')}>
+          <img className="home-banner-image" src="/planets/neptune.webp" alt="" loading="lazy" />
+          <span className="home-banner-shade" aria-hidden="true" />
+          <span className="home-banner-content">
+            <span className="launch-mark">SPACE SCIENCE</span>
+            <h2>Space &amp; gravity</h2>
+            <p>Explore gravitation, orbits, and escape speed.</p>
+            <span className="launch-cta">Open calculations <span aria-hidden="true">→</span></span>
+          </span>
         </button>
       </section>
     </main>
@@ -75,21 +82,23 @@ export function AstronomyView({
         <p>Open a world to see its facts and calculate with its own numbers.</p>
       </header>
       <div className="planet-grid object-grid">
-        {PLANETS.map((planet) => (
-          <button
-            className="planet-card object-card"
-            data-planet={planet.id}
-            key={planet.id}
-            type="button"
-            onClick={() => onSelectPlanet(planet.id)}
-            style={{ '--planet-color': planet.displayColor } as CSSProperties}
-          >
-            <span className={`planet-orb ${planet.id === 'saturn' ? 'ringed' : ''}`} aria-hidden="true" />
-            <span className="planet-name">{planet.name}</span>
-            <span className="planet-desc">{planet.description}</span>
-            <span className="object-open">Open planet <span aria-hidden="true">→</span></span>
-          </button>
-        ))}
+        {PLANETS.map((planet) => {
+          const image = PLANET_IMAGES[planet.id];
+          return (
+            <button
+              className="planet-card object-card"
+              data-planet={planet.id}
+              key={planet.id}
+              type="button"
+              onClick={() => onSelectPlanet(planet.id)}
+            >
+              <img className="planet-card-photo" src={image.src} alt={image.alt} loading="lazy" />
+              <span className="planet-name">{planet.name}</span>
+              <span className="planet-desc">{planet.description}</span>
+              <span className="object-open">Open planet <span aria-hidden="true">→</span></span>
+            </button>
+          );
+        })}
       </div>
     </main>
   );
@@ -100,15 +109,19 @@ export function PlanetDetailView({ planet, onBack }: { planet: Planet; onBack: (
   const massKg = Math.max(0, Number(massInput) || 0);
   const metrics = planetMetrics(planet);
   const weightN = weightOnPlanet(massKg, planet);
+  const image = PLANET_IMAGES[planet.id];
 
   return (
     <main className="planet-detail-page">
       <button className="page-back" type="button" onClick={onBack}>← All planets</button>
-      <section className="planet-detail-hero" style={{ '--planet-color': planet.displayColor } as CSSProperties}>
-        <div className={`planet-detail-orb ${planet.id === 'saturn' ? 'ringed' : ''}`} aria-hidden="true" />
+      <section className="planet-detail-hero">
+        <figure className="planet-detail-visual">
+          <img className="planet-detail-photo" src={image.src} alt={image.alt} />
+          <figcaption>Image: {image.credit} · <a href={image.sourceUrl} target="_blank" rel="noreferrer">Source</a></figcaption>
+        </figure>
         <div className="planet-detail-copy">
           <span className="eyebrow">PLANET CALCULATOR</span>
-          <h1>{planet.emoji} {planet.name}</h1>
+          <h1>{planet.name}</h1>
           <p>{planet.description}</p>
           <span className="planet-distance">{formatNumber(planet.orbitalRadiusAU, 3)} AU from the Sun</span>
         </div>

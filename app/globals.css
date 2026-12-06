@@ -1813,3 +1813,67 @@ body {
   .planet-calc-grid { grid-template-columns: 1fr; }
   .planet-calc-card { min-height: 166px; padding: 18px; }
 }
+
+/* Authentic photo banners and planet imagery */
+.home-page { width: 100%; max-width: none; padding-top: 24px; }
+.home-banner { position: relative; display: flex; min-width: 0; min-height: 118px; align-items: center; padding: 16px 22px; overflow: hidden; border: 1px solid rgba(255,255,255,.15); border-radius: 18px; background: #080c1b; color: #fff; text-align: left; box-shadow: 0 10px 26px rgba(15,23,42,.11); isolation: isolate; }
+.home-banner--welcome { min-height: 126px; margin-bottom: 12px; }
+.home-banner-image { position: absolute; z-index: -2; top: 0; right: 0; width: 210px; height: 100%; object-fit: contain; object-position: center; }
+.home-banner-shade { position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg, rgba(5,8,20,.98) 0%, rgba(5,8,20,.9) 52%, rgba(5,8,20,.25) 100%); }
+.home-banner-content { position: relative; z-index: 1; display: flex; width: 100%; flex-direction: column; align-items: flex-start; }
+.home-banner .eyebrow, .home-banner .launch-mark { color: #d6d9ff; font-size: 9px; font-weight: 850; letter-spacing: .14em; }
+.home-banner h1, .home-banner h2 { margin: 3px 0; color: #fff; font-size: clamp(18px, 2.4vw, 25px); letter-spacing: -.04em; }
+.home-banner--welcome h1 { font-size: clamp(22px, 3vw, 30px); }
+.home-banner p { max-width: 540px; margin: 3px 0 0; color: rgba(245,247,255,.84); font-size: 12px; line-height: 1.45; }
+.launcher-grid { display: flex; flex-direction: column; gap: 12px; }
+.launcher-card { width: 100%; min-height: 112px; margin: 0; padding: 15px 22px; border-radius: 18px; cursor: pointer; transition: transform .18s ease, box-shadow .18s ease; }
+.launcher-card:hover { transform: translateY(-2px); }
+.launcher-card:focus-visible, .home-banner-actions button:focus-visible { outline: 3px solid #a5b4fc; outline-offset: 3px; }
+.launcher-card .home-banner-image { opacity: .96; }
+.launcher-card--astronomy, .launcher-card--physics, .launcher-card--gravity { border-color: rgba(255,255,255,.14); background: #090d1e; color: white; }
+.launcher-card--astronomy .launch-mark, .launcher-card--physics .launch-mark, .launcher-card--gravity .launch-mark { color: #d6d9ff; }
+.launcher-card--astronomy p, .launcher-card--physics p, .launcher-card--gravity p { max-width: 550px; margin: 2px 0 0; color: rgba(245,247,255,.84); }
+.launcher-card--astronomy .launch-cta, .launcher-card--gravity .launch-cta { margin-top: 5px; color: #ffe09a; }
+.home-banner-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.home-banner-actions button { padding: 5px 10px; border: 1px solid rgba(235,238,255,.35); border-radius: 999px; background: rgba(6,10,28,.7); color: white; font-size: 10px; font-weight: 750; }
+.home-banner-actions button:hover { background: rgba(83,81,175,.75); }
+.object-grid { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+.object-grid .object-card { display: flex; min-height: 278px; flex-direction: column; align-items: stretch; text-align: left; }
+.planet-card-photo { display: block; width: 100%; height: 160px; margin-bottom: 12px; border-radius: 12px; background: #03050b; object-fit: contain; }
+.object-grid .planet-name { font-size: 16px; }
+.object-grid .planet-desc { font-size: 11px; }
+.planet-detail-hero { min-height: 220px; gap: 24px; background: linear-gradient(135deg, #fff, #f2f3ff); }
+.planet-detail-visual { display: flex; width: min(32%, 245px); min-width: 150px; flex: none; flex-direction: column; align-items: center; margin: 0; }
+.planet-detail-photo { display: block; width: 100%; height: 170px; border-radius: 15px; background: #03050b; object-fit: contain; }
+.planet-detail-visual figcaption { margin-top: 5px; color: var(--muted); font-size: 9px; text-align: center; }
+.planet-detail-visual figcaption a { color: var(--accent); }
+@media (max-width: 760px) {
+  .home-page { padding: 18px 14px calc(108px + env(safe-area-inset-bottom)); }
+  .home-banner { min-height: 108px; padding: 14px 16px; border-radius: 16px; }
+  .home-banner--welcome { min-height: 116px; }
+  .home-banner-image { width: 150px; }
+  .launcher-card { min-height: 108px; }
+  .planet-detail-hero { align-items: center; }
+  .planet-detail-visual { width: 28%; min-width: 120px; }
+  .planet-detail-photo { height: 120px; }
+}
+@media (max-width: 520px) {
+  .home-banner { min-height: 102px; padding: 12px 14px; }
+  .home-banner--welcome { min-height: 108px; }
+  .home-banner-image { width: 125px; }
+  .home-banner h1, .home-banner h2 { font-size: 17px; }
+  .home-banner--welcome h1 { font-size: 21px; }
+  .home-banner p { max-width: calc(100% - 64px); font-size: 10px; }
+  .launcher-card { min-height: 102px; }
+  .launcher-card p { max-width: calc(100% - 60px); font-size: 10px; }
+  .home-banner-actions button { padding: 5px 8px; font-size: 9px; }
+  .object-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+  .object-grid .object-card { min-height: 220px; padding: 10px; }
+  .planet-card-photo { height: 100px; margin-bottom: 8px; }
+  .object-grid .planet-name { font-size: 13px; }
+  .object-grid .planet-desc { font-size: 9px; }
+  .planet-detail-hero { align-items: center; gap: 12px; padding: 16px 12px; }
+  .planet-detail-visual { width: 34%; min-width: 100px; }
+  .planet-detail-photo { height: 92px; }
+  .planet-detail-visual figcaption { font-size: 8px; }
+}

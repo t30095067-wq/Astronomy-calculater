@@ -101,6 +101,57 @@ export const PLANETS = [
   },
 ] as const satisfies readonly Planet[];
 
+export const PLANET_IMAGES: Record<string, { src: string; alt: string; credit: string; sourceUrl: string }> = {
+  mercury: {
+    src: "/planets/mercury.webp",
+    alt: "MESSENGER global view of Mercury's cratered surface in enhanced color",
+    credit: "NASA MESSENGER",
+    sourceUrl: "https://science.nasa.gov/photojournal/mercurys-cratered-surface/",
+  },
+  venus: {
+    src: "/planets/venus.webp",
+    alt: "Mariner 10 image of the cloud-covered planet Venus",
+    credit: "NASA / Mariner 10",
+    sourceUrl: "https://science.nasa.gov/photojournal/venus-from-mariner-10/",
+  },
+  earth: {
+    src: "/planets/earth.webp",
+    alt: "Apollo 17 photograph of Earth, showing blue oceans and white clouds",
+    credit: "NASA / Apollo 17",
+    sourceUrl: "https://science.nasa.gov/earth/earth-observatory/the-blue-marble-from-apollo-17-1133/",
+  },
+  mars: {
+    src: "/planets/mars.webp",
+    alt: "Viking orbiter photograph of the red planet Mars",
+    credit: "NASA / Viking",
+    sourceUrl: "https://science.nasa.gov/mars/",
+  },
+  jupiter: {
+    src: "/planets/jupiter.webp",
+    alt: "Juno spacecraft image of Jupiter's cloud bands and swirling storms",
+    credit: "NASA / JPL-Caltech / SwRI / MSSS",
+    sourceUrl: "https://www.jpl.nasa.gov/images/pia22946-jupiter-marble/",
+  },
+  saturn: {
+    src: "/planets/saturn.webp",
+    alt: "Cassini photograph of Saturn and its rings",
+    credit: "NASA / JPL-Caltech / Space Science Institute",
+    sourceUrl: "https://science.nasa.gov/photojournal/saturn-in-color/",
+  },
+  uranus: {
+    src: "/planets/uranus.webp",
+    alt: "Voyager 2 photograph of the pale blue planet Uranus",
+    credit: "NASA / JPL",
+    sourceUrl: "https://www.jpl.nasa.gov/images/pia00143-uranus-final-image/",
+  },
+  neptune: {
+    src: "/planets/neptune.webp",
+    alt: "Voyager 2 photograph of deep-blue Neptune",
+    credit: "NASA / JPL",
+    sourceUrl: "https://science.nasa.gov/image-detail/amf-2a9a3aef-acf0-4334-b13e-9adb839cf331/",
+  },
+};
+
 export const GRAVITATIONAL_CONSTANT = 6.6743e-11;
 
 const ASTRONOMICAL_UNIT_METERS = 149_597_870_700;
