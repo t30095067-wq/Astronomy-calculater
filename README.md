@@ -37,6 +37,10 @@ unknown — showing the **formula**, the **substitution**, every intermediate st
 - **Physical guard rails** — friendly messages for √ of negatives, sin⁻¹/cos⁻¹ out of range, zero denominators, unreachable heights, etc.
 - **Search** across all formulas, a **constants panel** (g, c, h, e, G, kₑ, R, μ₀, …), and a clean responsive UI that works on phones.
 
+## Install as a PWA
+
+PhysicsCalc can be installed from its HTTPS deployment as a Progressive Web App. In a supported browser, use **Install app** in the header or the browser's **Install app / Add to Home Screen** menu. On iPhone or iPad, open the site in Safari, tap **Share**, then choose **Add to Home Screen**. The service worker caches the app shell and its Next.js assets for basic offline relaunch after the app has loaded.
+
 ## Quick start
 
 ```bash

@@ -181,6 +181,11 @@ select {
   background: var(--accent-soft);
 }
 
+.btn-install {
+  color: var(--accent);
+  border-color: var(--accent-border);
+}
+
 /* ---------------- layout ---------------- */
 
 .layout {

@@ -4,6 +4,7 @@ import { useMemo, useState } from 'react';
 import { ALL_FORMULAS, CONSTANTS, TOPICS, formulasForTopic, searchFormulas, topicById } from '../lib/formulas';
 import ConstantsModal from './ConstantsModal';
 import FormulaCard from './FormulaCard';
+import PWAInstallButton from './PWAInstallButton';
 
 export default function PhysicsApp() {
   const [topicId, setTopicId] = useState('linear');
@@ -45,6 +46,7 @@ export default function PhysicsApp() {
           </div>
 
           <div className="header-actions">
+            <PWAInstallButton />
             <button className="btn-ghost" onClick={() => setShowConsts(true)}>
               ⚡ Constants
             </button>
