@@ -89,7 +89,7 @@ export default function UnitConverter() {
 
   return (
     <section className="unit-converter" aria-label="Unit converter">
-      <div className="unit-converter-header"><div><span className="unit-converter-kicker">CONVERTER</span><h2>Convert units</h2></div><span className="unit-converter-symbol" aria-hidden="true">↔</span></div>
+      <div className="unit-converter-header"><div><span className="unit-converter-kicker">MEASUREMENT TOOL</span><h2>Unit converter</h2></div></div>
       <div className="unit-category-tabs" role="tablist" aria-label="Conversion categories">
         {CATEGORIES.map((item) => <button key={item.id} className={item.id === category.id ? 'active' : ''} type="button" role="tab" aria-selected={item.id === category.id} onClick={() => chooseCategory(item.id)}><span aria-hidden="true">{item.icon}</span>{item.label}</button>)}
       </div>

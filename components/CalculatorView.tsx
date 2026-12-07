@@ -130,21 +130,21 @@ export default function CalculatorView({ onBack }: { onBack: () => void }) {
     <main className="calculator-page">
       <section className="calculator-shell" aria-label="Basic calculator">
         <button className="calculator-back" type="button" onClick={onBack} aria-label="Back to planet calculators">‹</button>
+        {converterOpen ? <UnitConverter /> : <>
+          <div className="calculator-display" aria-live="polite">
+            <span className="calculator-expression">{expression || 'Ready when you are'}</span>
+            <strong>{display}</strong>
+          </div>
+        </>}
         <div className="calculator-tools" aria-label="Calculator tools">
           <button className="calculator-tool" type="button" aria-label="Calculation history" title="Calculation history">◷</button>
           <button className={`calculator-tool calculator-tool--converter ${converterOpen ? 'active' : ''}`} type="button" onClick={() => setConverterOpen((open) => !open)} aria-label={converterOpen ? 'Close unit converter' : 'Open unit converter'} aria-pressed={converterOpen} title="Unit converter">▥</button>
           <button className="calculator-tool" type="button" aria-label="Scientific calculator" title="Scientific calculator">π</button>
           <button className="calculator-tool calculator-tool--delete" type="button" onClick={backspace} aria-label="Delete last character" title="Delete last character">⌫</button>
         </div>
-        {converterOpen ? <UnitConverter /> : <>
-          <div className="calculator-display" aria-live="polite">
-            <span className="calculator-expression">{expression || 'Ready when you are'}</span>
-            <strong>{display}</strong>
-          </div>
-          <div className="calculator-keypad">
-            {buttons.map((button) => <button key={button.label} className={`calculator-key ${button.className ?? ''}`} type="button" onClick={button.action} aria-label={button.aria ?? button.label}>{button.label}</button>)}
-          </div>
-        </>}
+        <div className="calculator-keypad">
+          {buttons.map((button) => <button key={button.label} className={`calculator-key ${button.className ?? ''}`} type="button" onClick={button.action} aria-label={button.aria ?? button.label}>{button.label}</button>)}
+        </div>
         <p className="calculator-hint">Tip: use your keyboard, Enter to solve, Esc to clear.</p>
       </section>
     </main>

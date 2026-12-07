@@ -2440,3 +2440,45 @@ html:not([data-theme="dark"]) .unit-category-tabs button.active { background: #e
   .unit-input-wrap input, .unit-output-wrap strong { font-size: 15px; }
   .unit-input-wrap b, .unit-output-wrap b { padding: 0 6px; font-size: 10px; }
 }
+
+
+/* Reference-style unit converter layout */
+.calculator-tools { order: 4; margin-top: 10px; margin-bottom: 5px; }
+.calculator-keypad { order: 5; }
+.calculator-hint { order: 6; }
+.unit-converter { order: 2; width: min(100%, 640px); margin: 0 auto; padding: 0 0 8px; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+.unit-converter-header { justify-content: flex-start; margin: 0 0 22px; }
+.unit-converter-kicker { display: none; }
+.unit-converter-header h2 { color: #f4f7ff; font-size: clamp(29px, 7vw, 39px); font-weight: 700; letter-spacing: -.045em; }
+.unit-converter-symbol { display: none; }
+.unit-category-tabs { gap: 25px; margin: 0 0 21px; padding: 0 0 15px; border-bottom: 1px solid rgba(219, 226, 244, .19); scrollbar-width: none; }
+.unit-category-tabs::-webkit-scrollbar { display: none; }
+.unit-category-tabs button { padding: 10px 2px; border: 0; border-radius: 999px; background: transparent; color: #9ca6bb; font-size: clamp(14px, 3.5vw, 18px); font-weight: 500; }
+.unit-category-tabs button span { display: none; }
+.unit-category-tabs button.active { padding: 10px 14px; background: #303136; color: #f6f7fb; font-weight: 700; }
+.unit-converter-fields { display: flex; flex-direction: column; gap: 0; margin-top: 0; }
+.unit-field { display: grid; grid-template-columns: 1fr auto; gap: 10px 14px; padding: 0 0 27px; border-bottom: 1px solid rgba(219, 226, 244, .19); }
+.unit-field + .unit-swap + .unit-field { padding-top: 27px; }
+.unit-field > span { grid-column: 1 / -1; color: #f4f7ff; font-size: clamp(19px, 4.5vw, 26px); font-weight: 500; letter-spacing: -.03em; text-transform: none; }
+.unit-field select { grid-column: 1 / -1; grid-row: 1; height: 36px; margin-top: -1px; padding: 0 25px 0 0; border: 0; background: transparent; color: #f4f7ff; font-size: clamp(19px, 4.5vw, 26px); font-weight: 500; appearance: none; }
+.unit-field select { background-image: linear-gradient(45deg, transparent 50%, #e9edf6 50%), linear-gradient(135deg, #e9edf6 50%, transparent 50%); background-position: calc(100% - 13px) 50%, calc(100% - 7px) 50%; background-size: 7px 7px, 7px 7px; background-repeat: no-repeat; }
+.unit-field > span { display: none; }
+.unit-input-wrap, .unit-output-wrap { grid-column: 2; grid-row: 1; align-self: center; min-width: 130px; border: 0; background: transparent; }
+.unit-input-wrap input, .unit-output-wrap strong { padding: 0; color: #f4f7ff; font-size: clamp(28px, 7vw, 42px); font-weight: 400; text-align: right; }
+.unit-input-wrap b, .unit-output-wrap b { padding: 0 0 0 10px; color: #f4f7ff; font-size: clamp(20px, 4.5vw, 25px); font-weight: 400; }
+.unit-swap { display: none; }
+.unit-converter-note { display: none; }
+.calculator-shell:has(.unit-converter) { justify-content: flex-end; }
+html:not([data-theme="dark"]) .unit-converter-header h2, html:not([data-theme="dark"]) .unit-field select, html:not([data-theme="dark"]) .unit-input-wrap input, html:not([data-theme="dark"]) .unit-output-wrap strong, html:not([data-theme="dark"]) .unit-input-wrap b, html:not([data-theme="dark"]) .unit-output-wrap b { color: #17243f; }
+html:not([data-theme="dark"]) .unit-category-tabs { border-color: rgba(23, 36, 63, .18); }
+html:not([data-theme="dark"]) .unit-category-tabs button { color: #667797; }
+html:not([data-theme="dark"]) .unit-category-tabs button.active { background: #dfe5ef; color: #17243f; }
+html:not([data-theme="dark"]) .unit-field { border-color: rgba(23, 36, 63, .18); }
+@media (max-width: 520px) {
+  .calculator-shell:has(.unit-converter) { padding-top: 28px; }
+  .unit-converter-header { margin-bottom: 17px; }
+  .unit-category-tabs { gap: 18px; margin-bottom: 17px; padding-bottom: 12px; }
+  .unit-field { padding-bottom: 22px; }
+  .unit-field + .unit-swap + .unit-field { padding-top: 22px; }
+  .unit-input-wrap, .unit-output-wrap { min-width: 112px; }
+}
