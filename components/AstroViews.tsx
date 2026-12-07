@@ -22,14 +22,14 @@ export function HomeView({
   onSeeAll: () => void;
 }) {
   const quickAccess = [
-    { label: 'Planetary Calculator', icon: '🪐', action: onAstronomy },
-    { label: 'Orbital Mechanics', icon: '◎', action: () => onPhysics('circular') },
-    { label: 'Astronomy Tools', icon: '🔭', action: () => onPhysics('gravitation') },
-    { label: 'Modern Physics', icon: '⚛', action: () => onPhysics('modern') },
-    { label: 'Motion & Kinematics', icon: '➜', action: () => onPhysics('linear') },
-    { label: 'Forces & Dynamics', icon: '↗F', action: () => onPhysics('forces') },
-    { label: 'Energy & Power', icon: 'ϟ', action: () => onPhysics('work') },
-    { label: 'Waves & Oscillations', icon: '∿', action: () => onPhysics('waves') },
+    { label: 'Planetary Calculator', image: '/quick-access/planetary.webp', alt: 'Saturn and its rings', action: onAstronomy },
+    { label: 'Orbital Mechanics', image: '/quick-access/orbital.webp', alt: 'Satellite above Earth', action: () => onPhysics('circular') },
+    { label: 'Astronomy Tools', image: '/quick-access/astronomy.webp', alt: 'Telescope beneath the Milky Way', action: () => onPhysics('gravitation') },
+    { label: 'Modern Physics', image: '/quick-access/modern-physics.webp', alt: 'Particle detector tracks', action: () => onPhysics('modern') },
+    { label: 'Motion & Kinematics', image: '/quick-access/motion.webp', alt: 'Night road light trails', action: () => onPhysics('linear') },
+    { label: 'Forces & Dynamics', image: '/quick-access/forces.webp', alt: 'Spring and test weight', action: () => onPhysics('forces') },
+    { label: 'Energy & Power', image: '/quick-access/energy.webp', alt: 'Solar flare at the Sun’s edge', action: () => onPhysics('work') },
+    { label: 'Waves & Oscillations', image: '/quick-access/waves.webp', alt: 'Concentric ripples on water', action: () => onPhysics('waves') },
   ];
 
   return (
@@ -59,8 +59,8 @@ export function HomeView({
         <div className="quick-access-grid">
           {quickAccess.map((item) => (
             <button className="quick-access-card" key={item.label} type="button" onClick={item.action}>
-              <span className="quick-access-icon" aria-hidden="true">{item.icon}</span>
-              <span>{item.label}</span>
+              <img className="quick-access-photo" src={item.image} alt="" aria-hidden="true" loading="lazy" />
+              <span className="quick-access-label">{item.label}</span>
             </button>
           ))}
         </div>
