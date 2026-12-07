@@ -2001,6 +2001,8 @@ html[data-theme="dark"] .header-icon-button:hover { color: #62baff; }
   .astro-hero.home-hero { min-height: 330px; padding: 26px 22px; border-radius: 21px; }
   .home-hero .astro-hero-copy { max-width: 72%; }
   .home-hero .astro-hero-copy p { font-size: 13px; }
+  .quick-access-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .quick-access-card { min-height: 212px; }
   .home-fact { gap: 10px; }
   .home-fact-image { width: 92px; }
   .home-fact > button { padding: 9px 10px; }
@@ -2024,7 +2026,7 @@ html[data-theme="dark"] .header-icon-button:hover { color: #62baff; }
   .home-search button { padding: 8px 10px; font-size: 10px; }
   .home-section-heading h2 { font-size: 19px; }
   .quick-access-grid { gap: 8px; }
-  .quick-access-card { min-height: 106px; gap: 0; padding: 9px 5px; border-radius: 15px; font-size: 10px; }
+  .quick-access-card { min-height: 212px; gap: 0; padding: 12px 10px; border-radius: 15px; font-size: 12px; }
   .home-fact { min-height: 115px; gap: 9px; padding: 9px; }
   .home-fact-image { width: 82px; min-height: 94px; }
   .home-fact-copy strong { font-size: 19px; }
