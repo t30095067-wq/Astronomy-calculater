@@ -2244,3 +2244,68 @@ html[data-theme="dark"] .object-grid .object-card { border-color: #293a60; backg
   .object-grid .planet-name { align-self: auto; font-size: 22px; }
   .object-grid .object-open { align-self: auto; font-size: 13px; }
 }
+
+
+/* Calculator tab and richer astronomy surfaces */
+.bottom-nav { justify-content: center; gap: clamp(18px, 9vw, 110px); }
+.bottom-nav-item { flex: 0 1 150px; }
+.bottom-nav-calculator { position: relative; }
+.bottom-nav-calculator-icon { display: grid; place-items: center; width: 44px; height: 44px; margin-top: -27px; border: 4px solid var(--bg); border-radius: 15px; background: linear-gradient(145deg, #ffcf35, #ff9e32); color: #171b43; box-shadow: 0 8px 20px rgba(255, 170, 47, .32); font-size: 24px; font-weight: 900; line-height: 1; }
+.bottom-nav-calculator:hover .bottom-nav-calculator-icon, .bottom-nav-calculator.active .bottom-nav-calculator-icon { background: linear-gradient(145deg, #ffe476, #ffad3d); transform: translateY(-2px); }
+.bottom-nav-calculator.active { color: #ffcf35; }
+
+.calculator-page { width: min(520px, 100%); min-height: 70vh; margin: 0 auto; padding: 26px 22px calc(116px + env(safe-area-inset-bottom)); }
+.calculator-shell { position: relative; overflow: hidden; padding: 24px; border: 1px solid #293d68; border-radius: 26px; background: radial-gradient(circle at 85% 8%, rgba(71, 145, 255, .22), transparent 30%), radial-gradient(circle at 4% 100%, rgba(255, 173, 55, .16), transparent 38%), linear-gradient(145deg, #0e1930, #0a1123); box-shadow: 0 22px 55px rgba(0,0,0,.24); }
+.calculator-shell::before { position: absolute; inset: 0; content: ''; pointer-events: none; opacity: .4; background-image: radial-gradient(#91b5ff 1px, transparent 1px), radial-gradient(#fff 1px, transparent 1px); background-size: 74px 74px, 111px 111px; background-position: 9px 22px, 47px 18px; }
+.calculator-heading, .calculator-display, .calculator-keypad, .calculator-hint { position: relative; z-index: 1; }
+.calculator-heading { display: flex; align-items: center; gap: 12px; color: white; }
+.calculator-heading-icon { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 14px; background: rgba(255, 207, 53, .15); color: #ffd454; font-size: 27px; font-weight: 800; }
+.calculator-heading h1 { margin: 4px 0 1px; font-size: 25px; letter-spacing: -.045em; }
+.calculator-heading p { margin: 0; color: #aebcda; font-size: 11px; }
+.calculator-heading .eyebrow { color: #74bbff; }
+.calculator-display { display: flex; min-height: 116px; flex-direction: column; align-items: flex-end; justify-content: flex-end; gap: 3px; margin: 23px 0 16px; padding: 17px 19px; overflow: hidden; border: 1px solid #293d68; border-radius: 17px; background: rgba(3, 8, 20, .78); text-align: right; }
+.calculator-expression { width: 100%; overflow: hidden; color: #788bad; font-family: var(--mono); font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
+.calculator-display strong { width: 100%; overflow: hidden; color: #f4f7ff; font-size: clamp(33px, 10vw, 48px); font-weight: 500; letter-spacing: -.06em; text-overflow: ellipsis; white-space: nowrap; }
+.calculator-keypad { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.calculator-key { min-height: 63px; border: 1px solid rgba(255,255,255,.06); border-radius: 17px; background: #1a2234; color: #f4f7ff; font-size: 25px; font-weight: 500; box-shadow: inset 0 1px rgba(255,255,255,.03), 0 7px 13px rgba(0,0,0,.14); transition: transform .12s ease, filter .12s ease, background .12s ease; }
+.calculator-key:hover { filter: brightness(1.16); transform: translateY(-1px); }
+.calculator-key:active { transform: translateY(1px) scale(.98); }
+.calculator-key--utility { color: #67e890; background: #202d3f; }
+.calculator-key--clear { color: #ff766f; background: #342438; }
+.calculator-key--operator { color: #6ff08e; background: #202d3f; }
+.calculator-key--equals { color: #07150a; background: linear-gradient(145deg, #96f557, #43cf34); font-size: 31px; }
+.calculator-hint { margin: 15px 0 0; color: #7e90b4; font-size: 10px; text-align: center; }
+
+.object-page { position: relative; }
+.object-page::before, .planet-detail-page::before { position: fixed; z-index: -1; top: 90px; right: -100px; width: 380px; height: 380px; content: ''; border-radius: 50%; background: rgba(57, 135, 255, .1); filter: blur(80px); pointer-events: none; }
+.object-intro h1, .detail-section-heading h2 { font-size: clamp(32px, 5vw, 46px); }
+.object-grid .object-card { border-color: rgba(125, 161, 220, .25); background: linear-gradient(160deg, rgba(21, 38, 72, .95), rgba(9, 17, 34, .98)); box-shadow: 0 16px 34px rgba(0,0,0,.18); }
+.object-grid .object-card::after { position: absolute; inset: auto -20% -45% 15%; height: 130px; content: ''; border-radius: 50%; background: var(--planet-color, #4f91d0); opacity: .19; filter: blur(34px); pointer-events: none; }
+.object-grid .object-card:hover { border-color: var(--accent); box-shadow: 0 18px 38px rgba(25, 116, 232, .18); }
+.object-grid .planet-card-photo { border: 1px solid rgba(255,255,255,.1); background: #050913; box-shadow: 0 9px 20px rgba(0,0,0,.2); }
+.object-grid .planet-name { position: relative; z-index: 1; color: #f5f8ff; font-size: 19px; }
+.object-grid .object-open { position: relative; z-index: 1; color: #72c3ff; font-size: 11px; }
+.planet-detail-hero { border-color: rgba(108, 166, 240, .3); background: radial-gradient(circle at 85% 25%, rgba(82, 153, 255, .2), transparent 34%), linear-gradient(135deg, #0d1930, #101d38); box-shadow: 0 18px 38px rgba(0,0,0,.2); }
+.planet-detail-visual { position: relative; }
+.planet-detail-photo { border: 1px solid rgba(255,255,255,.15); box-shadow: 0 13px 30px rgba(0,0,0,.27); }
+.planet-detail-copy h1 { color: #f6f8ff; font-size: clamp(39px, 6vw, 60px); }
+.planet-detail-copy .eyebrow { color: #73bdff; }
+.planet-distance { border-color: rgba(115, 189, 255, .3); background: rgba(16, 36, 71, .8); color: #8dccff; }
+.planet-fact, .planet-calc-card { border-color: rgba(110, 147, 208, .24); box-shadow: 0 14px 30px rgba(0,0,0,.14); }
+.planet-fact { background: linear-gradient(145deg, #111f38, #0d172b); }
+.planet-fact span, .calc-card-label { color: #91a5ca; }
+.planet-fact strong, .planet-calc-card > strong, .weight-answer strong { color: #f5f8ff; }
+.calc-gravity { background: linear-gradient(145deg, #17244a, #101a35); }
+.calc-escape { background: linear-gradient(145deg, #402b27, #1d1a29); }
+.calc-orbit { background: linear-gradient(145deg, #103341, #102238); }
+.calc-weight { background: linear-gradient(145deg, #30234b, #171a37); }
+
+@media (max-width: 520px) {
+  .bottom-nav { gap: 9vw; padding-right: 12px; padding-left: 12px; }
+  .bottom-nav-item { max-width: 100px; }
+  .bottom-nav-calculator-icon { width: 42px; height: 42px; }
+  .calculator-page { padding: 18px 14px calc(108px + env(safe-area-inset-bottom)); }
+  .calculator-shell { padding: 17px; border-radius: 22px; }
+  .calculator-keypad { gap: 8px; }
+  .calculator-key { min-height: 59px; border-radius: 15px; font-size: 22px; }
+}
