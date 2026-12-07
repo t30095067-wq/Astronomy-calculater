@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 
 type Unit = { id: string; label: string; symbol: string; factor?: number };
 type Category = { id: string; label: string; icon: string; units: Unit[]; temperature?: boolean };
@@ -66,8 +66,8 @@ function fromBase(value: number, unit: Unit, temperature: boolean) {
 export default function UnitConverter() {
   const [categoryId, setCategoryId] = useState('length');
   const category = CATEGORIES.find((item) => item.id === categoryId) ?? CATEGORIES[0];
-  const [fromId, setFromId] = useState(category.units[2].id);
-  const [toId, setToId] = useState(category.units[3].id);
+  const [fromId, setFromId] = useState('m');
+  const [toId, setToId] = useState('km');
   const [input, setInput] = useState('1');
 
   const fromUnit = category.units.find((unit) => unit.id === fromId) ?? category.units[0];
@@ -81,11 +81,6 @@ export default function UnitConverter() {
       return Number.NaN;
     }
   }, [input, fromUnit, toUnit, category.temperature]);
-
-  useEffect(() => {
-    if (!category.units.some((unit) => unit.id === fromId)) setFromId(category.units[0].id);
-    if (!category.units.some((unit) => unit.id === toId)) setToId(category.units[1]?.id ?? category.units[0].id);
-  }, [category, fromId, toId]);
 
   const chooseCategory = (id: string) => {
     const next = CATEGORIES.find((item) => item.id === id) ?? CATEGORIES[0];
