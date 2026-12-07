@@ -126,12 +126,8 @@ export default function CalculatorView({ onBack }: { onBack: () => void }) {
 
   return (
     <main className="calculator-page">
-      <button className="page-back" type="button" onClick={onBack}>← Home</button>
       <section className="calculator-shell" aria-label="Basic calculator">
-        <div className="calculator-heading">
-          <div className="calculator-heading-icon" aria-hidden="true">⌁</div>
-          <div><span className="eyebrow">STUDENT TOOL</span><h1>Everyday calculator</h1><p>Quick arithmetic for your next astronomy calculation.</p></div>
-        </div>
+        <button className="calculator-back" type="button" onClick={onBack} aria-label="Back to planet calculators">‹</button>
         <div className="calculator-display" aria-live="polite">
           <span className="calculator-expression">{expression || 'Ready when you are'}</span>
           <strong>{display}</strong>

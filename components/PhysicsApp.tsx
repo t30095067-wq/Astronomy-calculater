@@ -157,7 +157,7 @@ export default function PhysicsApp() {
       {view === 'home' && <HomeView onAstronomy={() => openView('astronomy')} onPhysics={openPhysicsTopic} query={query} onQueryChange={setQuery} onSearch={searchFromHome} onSeeAll={() => setDrawerOpen(true)} />}
       {view === 'astronomy' && <AstronomyView onBack={() => openView('home')} onSelectPlanet={selectPlanet} />}
       {view === 'planet' && <PlanetDetailView planet={selectedPlanet} onBack={() => openView('astronomy')} />}
-      {view === 'calculator' && <CalculatorView onBack={() => openView('home')} />}
+      {view === 'calculator' && <CalculatorView onBack={() => openView('astronomy')} />}
 
       {view === 'physics' && (
         <main className="physics-page">
@@ -222,17 +222,17 @@ export default function PhysicsApp() {
         </main>
       )}
 
-      <nav className="bottom-nav" aria-label="Main navigation">
+      {view !== 'calculator' && <nav className="bottom-nav" aria-label="Main navigation">
         <button className={`bottom-nav-item ${homeSectionActive ? 'active' : ''}`} type="button" onClick={() => openView('home')} aria-current={homeSectionActive ? 'page' : undefined}>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" /></svg><span>Home</span>
         </button>
-        <button className={`bottom-nav-item bottom-nav-calculator ${view === 'calculator' ? 'active' : ''}`} type="button" onClick={() => openView('calculator')} aria-current={view === 'calculator' ? 'page' : undefined}>
+        <button className="bottom-nav-item bottom-nav-calculator" type="button" onClick={() => openView('calculator')}>
           <span className="bottom-nav-calculator-icon" aria-hidden="true">⌗</span><span>Calculator</span>
         </button>
         <button className={`bottom-nav-item ${view === 'profile' ? 'active' : ''}`} type="button" onClick={() => openView('profile')} aria-current={view === 'profile' ? 'page' : undefined}>
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4 21a8 8 0 0 1 16 0" /></svg><span>Profile</span>
         </button>
-      </nav>
+      </nav>}
 
       {infoOpen && (
         <div className="utility-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) setInfoOpen(false); }}>
