@@ -2482,3 +2482,12 @@ html:not([data-theme="dark"]) .unit-field { border-color: rgba(23, 36, 63, .18);
   .unit-field + .unit-swap + .unit-field { padding-top: 22px; }
   .unit-input-wrap, .unit-output-wrap { min-width: 112px; }
 }
+
+/* Keep selector and value in separate columns on every screen size */
+.unit-field select { grid-column: 1; grid-row: 1; min-width: 0; max-width: 100%; padding-right: 28px; overflow: hidden; text-overflow: ellipsis; }
+.unit-input-wrap, .unit-output-wrap { grid-column: 2; grid-row: 1; min-width: 0; max-width: 100%; }
+.unit-input-wrap input, .unit-output-wrap strong { min-width: 0; }
+@media (max-width: 520px) {
+  .unit-field { grid-template-columns: minmax(0, 1fr) minmax(108px, 42%); }
+  .unit-input-wrap, .unit-output-wrap { min-width: 0; }
+}
