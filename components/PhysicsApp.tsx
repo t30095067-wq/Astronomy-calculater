@@ -16,6 +16,9 @@ export default function PhysicsApp() {
   const [query, setQuery] = useState('');
   const [showConsts, setShowConsts] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [settingsOpen, setSettingsOpen] = useState(false);
+  const [infoOpen, setInfoOpen] = useState(false);
+  const [theme, setTheme] = useState<'dark' | 'light'>('dark');
   const [selectedPlanetId, setSelectedPlanetId] = useState('earth');
   const [studentName, setStudentName] = useState('Student');
   const [studyLevel, setStudyLevel] = useState('High school');
@@ -28,11 +31,27 @@ export default function PhysicsApp() {
   const homeSectionActive = view === 'home' || view === 'astronomy' || view === 'planet';
 
   useEffect(() => {
+    const savedTheme = window.localStorage.getItem('astrocalc-theme');
+    const nextTheme = savedTheme === 'light' ? 'light' : 'dark';
+    setTheme(nextTheme);
+    document.documentElement.dataset.theme = nextTheme;
     const savedName = window.localStorage.getItem('astrocalc-student-name');
     const savedLevel = window.localStorage.getItem('astrocalc-study-level');
     if (savedName) setStudentName(savedName);
     if (savedLevel) setStudyLevel(savedLevel);
   }, []);
+
+  useEffect(() => {
+    if (!settingsOpen && !infoOpen) return;
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setSettingsOpen(false);
+        setInfoOpen(false);
+      }
+    };
+    window.addEventListener('keydown', closeOnEscape);
+    return () => window.removeEventListener('keydown', closeOnEscape);
+  }, [settingsOpen, infoOpen]);
 
   const openView = (nextView: AppView) => {
     setView(nextView);
@@ -44,6 +63,20 @@ export default function PhysicsApp() {
   const openPhysicsTopic = (nextTopicId: string) => {
     setTopicId(nextTopicId);
     openView('physics');
+  };
+
+  const searchFromHome = () => {
+    if (!query.trim()) return;
+    setTopicId('gravitation');
+    setView('physics');
+    setDrawerOpen(false);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const changeTheme = (nextTheme: 'dark' | 'light') => {
+    setTheme(nextTheme);
+    document.documentElement.dataset.theme = nextTheme;
+    window.localStorage.setItem('astrocalc-theme', nextTheme);
   };
 
   const selectPlanet = (planetId: string) => {
@@ -95,6 +128,8 @@ export default function PhysicsApp() {
           )}
 
           <div className="header-actions">
+            <button className="header-icon-button" type="button" aria-label="Settings" aria-haspopup="dialog" onClick={() => { setInfoOpen(false); setSettingsOpen(true); }}>⚙</button>
+            <button className="header-icon-button" type="button" aria-label="About AstroCalc" aria-haspopup="dialog" onClick={() => { setSettingsOpen(false); setInfoOpen(true); }}>i</button>
             <PWAInstallButton />
             {view === 'physics' && <button className="btn-ghost" type="button" onClick={() => setShowConsts(true)}>⚡ Constants</button>}
           </div>
@@ -125,7 +160,7 @@ export default function PhysicsApp() {
         </div>
       </aside>
 
-      {view === 'home' && <HomeView onAstronomy={() => openView('astronomy')} onPhysics={openPhysicsTopic} />}
+      {view === 'home' && <HomeView onAstronomy={() => openView('astronomy')} onPhysics={openPhysicsTopic} query={query} onQueryChange={setQuery} onSearch={searchFromHome} onSeeAll={() => setDrawerOpen(true)} />}
       {view === 'astronomy' && <AstronomyView onBack={() => openView('home')} onSelectPlanet={selectPlanet} />}
       {view === 'planet' && <PlanetDetailView planet={selectedPlanet} onBack={() => openView('astronomy')} />}
 
@@ -195,6 +230,36 @@ export default function PhysicsApp() {
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4 21a8 8 0 0 1 16 0" /></svg><span>Profile</span>
         </button>
       </nav>
+
+      {settingsOpen && (
+        <div className="utility-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) setSettingsOpen(false); }}>
+          <section className="utility-dialog" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+            <button className="utility-close" type="button" aria-label="Close settings" onClick={() => setSettingsOpen(false)}>×</button>
+            <span className="eyebrow">PERSONALIZE</span>
+            <h2 id="settings-title">Settings</h2>
+            <p>Choose how AstroCalc looks on this device.</p>
+            <div className="theme-choice-label">Appearance</div>
+            <div className="theme-choice" role="group" aria-label="Color theme">
+              <button type="button" aria-pressed={theme === 'dark'} className={theme === 'dark' ? 'selected' : ''} onClick={() => changeTheme('dark')}><span aria-hidden="true">◐</span> Dark mode</button>
+              <button type="button" aria-pressed={theme === 'light'} className={theme === 'light' ? 'selected' : ''} onClick={() => changeTheme('light')}><span aria-hidden="true">☼</span> Light mode</button>
+            </div>
+            <p className="settings-note">Your choice is saved on this device.</p>
+          </section>
+        </div>
+      )}
+
+      {infoOpen && (
+        <div className="utility-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) setInfoOpen(false); }}>
+          <section className="utility-dialog" role="dialog" aria-modal="true" aria-labelledby="about-title">
+            <button className="utility-close" type="button" aria-label="Close information" onClick={() => setInfoOpen(false)}>×</button>
+            <span className="eyebrow">ASTROCALC LEARNING LAB</span>
+            <h2 id="about-title">About AstroCalc</h2>
+            <p>Explore planet facts and astronomy calculations, then use step-by-step physics solvers across motion, forces, energy, waves, optics, and modern physics.</p>
+            <p>Calculations run locally in your browser. Planet and space photographs are credited to NASA at their source.</p>
+            <button className="utility-done" type="button" onClick={() => setInfoOpen(false)}>Done</button>
+          </section>
+        </div>
+      )}
 
       {showConsts && <ConstantsModal constants={CONSTANTS} onClose={() => setShowConsts(false)} />}
     </>

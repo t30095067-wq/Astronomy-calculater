@@ -9,58 +9,67 @@ const formatNumber = (value: number, digits = 2) =>
 export function HomeView({
   onAstronomy,
   onPhysics,
+  query,
+  onQueryChange,
+  onSearch,
+  onSeeAll,
 }: {
   onAstronomy: () => void;
   onPhysics: (topicId: string) => void;
+  query: string;
+  onQueryChange: (value: string) => void;
+  onSearch: () => void;
+  onSeeAll: () => void;
 }) {
+  const quickAccess = [
+    { label: 'Planetary Calculator', icon: '🪐', action: onAstronomy },
+    { label: 'Orbital Mechanics', icon: '◎', action: () => onPhysics('circular') },
+    { label: 'Astronomy Tools', icon: '🔭', action: () => onPhysics('gravitation') },
+    { label: 'Modern Physics', icon: '⚛', action: () => onPhysics('modern') },
+    { label: 'Motion & Kinematics', icon: '➜', action: () => onPhysics('linear') },
+    { label: 'Forces & Dynamics', icon: '↗F', action: () => onPhysics('forces') },
+    { label: 'Energy & Power', icon: 'ϟ', action: () => onPhysics('work') },
+    { label: 'Waves & Oscillations', icon: '∿', action: () => onPhysics('waves') },
+  ];
+
   return (
     <main className="home-page">
-      <section className="home-banner home-banner--welcome" aria-labelledby="welcome-title">
-        <img className="home-banner-image" src="/planets/earth.webp" alt="" fetchPriority="high" />
-        <span className="home-banner-shade" aria-hidden="true" />
-        <div className="home-banner-content">
-          <span className="eyebrow">ASTROCALC LEARNING LAB</span>
-          <h1 id="welcome-title">Welcome to AstroCalc</h1>
-          <p>Explore the universe through astronomy and physics.</p>
+      <section className="astro-hero home-hero" aria-labelledby="welcome-title">
+        <img className="home-hero-photo" src="/space-horizon.webp" alt="" fetchPriority="high" />
+        <div className="astro-hero-copy">
+          <span className="hero-kicker"><span className="kicker-star" aria-hidden="true">✦</span> ASTROCALC LEARNING LAB</span>
+          <h1 id="welcome-title"><em>Explore · Calculate · Discover</em></h1>
+          <p>Your astronomy and physics calculator. Explore planets, solve real calculations, and learn how the universe works.</p>
+          <button className="hero-button" type="button" onClick={onAstronomy}>Start calculating <span aria-hidden="true">→</span></button>
+        </div>
+        <a className="hero-photo-credit" href="https://www.nasa.gov/image-article/milky-way-extends-above-earths-horizon/" target="_blank" rel="noreferrer">NASA / International Space Station</a>
+      </section>
+
+      <form className="home-search" role="search" onSubmit={(event) => { event.preventDefault(); if (query.trim()) onSearch(); }}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" /></svg>
+        <input value={query} onChange={(event) => onQueryChange(event.target.value)} placeholder="Search any calculation…" aria-label="Search all calculations" />
+        <button type="submit" disabled={!query.trim()} aria-label="Search calculations">Search</button>
+      </form>
+
+      <section className="home-quick" aria-labelledby="quick-access-title">
+        <div className="home-section-heading">
+          <h2 id="quick-access-title"><span aria-hidden="true">ϟ</span> Quick Access</h2>
+          <button type="button" onClick={onSeeAll}>See all <span aria-hidden="true">→</span></button>
+        </div>
+        <div className="quick-access-grid">
+          {quickAccess.map((item) => (
+            <button className="quick-access-card" key={item.label} type="button" onClick={item.action}>
+              <span className="quick-access-icon" aria-hidden="true">{item.icon}</span>
+              <span>{item.label}</span>
+            </button>
+          ))}
         </div>
       </section>
 
-      <section className="launcher-grid" aria-label="Calculator topics">
-        <button className="launcher-card home-banner launcher-card--astronomy" type="button" onClick={onAstronomy}>
-          <img className="home-banner-image" src="/planets/saturn.webp" alt="" loading="lazy" />
-          <span className="home-banner-shade" aria-hidden="true" />
-          <span className="home-banner-content">
-            <span className="launch-mark">ASTRONOMY</span>
-            <h2>Calculate about planets</h2>
-            <p>Explore real worlds, their gravity, weight, escape speed, and orbital years.</p>
-            <span className="launch-cta">Explore planets <span aria-hidden="true">→</span></span>
-          </span>
-        </button>
-
-        <section className="launcher-card home-banner launcher-card--physics" aria-labelledby="physics-banner-title">
-          <img className="home-banner-image" src="/planets/jupiter.webp" alt="" loading="lazy" />
-          <span className="home-banner-shade" aria-hidden="true" />
-          <div className="home-banner-content">
-            <span className="launch-mark">PHYSICS</span>
-            <h2 id="physics-banner-title">Choose a physics lab</h2>
-            <p>Explore modern physics or work with motion and forces.</p>
-            <div className="home-banner-actions">
-              <button type="button" onClick={() => onPhysics('modern')}>Modern physics <span aria-hidden="true">→</span></button>
-              <button type="button" onClick={() => onPhysics('forces')}>Motion &amp; forces <span aria-hidden="true">→</span></button>
-            </div>
-          </div>
-        </section>
-
-        <button className="launcher-card home-banner launcher-card--gravity" type="button" onClick={() => onPhysics('gravitation')}>
-          <img className="home-banner-image" src="/planets/neptune.webp" alt="" loading="lazy" />
-          <span className="home-banner-shade" aria-hidden="true" />
-          <span className="home-banner-content">
-            <span className="launch-mark">SPACE SCIENCE</span>
-            <h2>Space &amp; gravity</h2>
-            <p>Explore gravitation, orbits, and escape speed.</p>
-            <span className="launch-cta">Open calculations <span aria-hidden="true">→</span></span>
-          </span>
-        </button>
+      <section className="home-fact" aria-label="Astronomy fact and planet calculator shortcut">
+        <div className="home-fact-image" role="img" aria-label="Milky Way above Earth's horizon" />
+        <div className="home-fact-copy"><span>QUICK FACT</span><strong>1 AU</strong><p>≈ 149,597,870.7 km<br />One astronomical unit</p></div>
+        <button type="button" onClick={onAstronomy}>Open planet calculator <span aria-hidden="true">→</span></button>
       </section>
     </main>
   );
