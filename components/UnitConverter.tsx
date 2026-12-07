@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 
 type Unit = { id: string; label: string; symbol: string; factor?: number };
 type Category = { id: string; label: string; icon: string; units: Unit[]; temperature?: boolean };
@@ -72,11 +72,24 @@ export default function UnitConverter() {
 
   const fromUnit = category.units.find((unit) => unit.id === fromId) ?? category.units[0];
   const toUnit = category.units.find((unit) => unit.id === toId) ?? category.units[1];
-  const output = useMemo(() => fromBase(toBase(Number(input) || 0, fromUnit, Boolean(category.temperature)), toUnit, Boolean(category.temperature)), [input, fromUnit, toUnit, category.temperature]);
+  const output = useMemo(() => {
+    try {
+      const numericInput = input.trim() === '' ? 0 : Number(input);
+      if (!Number.isFinite(numericInput)) return Number.NaN;
+      return fromBase(toBase(numericInput, fromUnit, Boolean(category.temperature)), toUnit, Boolean(category.temperature));
+    } catch {
+      return Number.NaN;
+    }
+  }, [input, fromUnit, toUnit, category.temperature]);
+
+  useEffect(() => {
+    if (!category.units.some((unit) => unit.id === fromId)) setFromId(category.units[0].id);
+    if (!category.units.some((unit) => unit.id === toId)) setToId(category.units[1]?.id ?? category.units[0].id);
+  }, [category, fromId, toId]);
 
   const chooseCategory = (id: string) => {
     const next = CATEGORIES.find((item) => item.id === id) ?? CATEGORIES[0];
-    setCategoryId(id);
+    setCategoryId(next.id);
     setFromId(next.units[0].id);
     setToId(next.units[1]?.id ?? next.units[0].id);
     setInput('1');
@@ -93,10 +106,10 @@ export default function UnitConverter() {
       <div className="unit-category-tabs" role="tablist" aria-label="Conversion categories">
         {CATEGORIES.map((item) => <button key={item.id} className={item.id === category.id ? 'active' : ''} type="button" role="tab" aria-selected={item.id === category.id} onClick={() => chooseCategory(item.id)}><span aria-hidden="true">{item.icon}</span>{item.label}</button>)}
       </div>
-      <div className="unit-converter-fields">
-        <label className="unit-field"><span>From</span><select value={fromId} onChange={(event) => setFromId(event.target.value)}>{category.units.map((unit) => <option key={unit.id} value={unit.id}>{unit.label} ({unit.symbol})</option>)}</select><div className="unit-input-wrap"><input inputMode="decimal" type="number" value={input} onChange={(event) => setInput(event.target.value)} aria-label={`Value in ${fromUnit.label}`} /><b>{fromUnit.symbol}</b></div></label>
+      <div className="unit-converter-fields" key={category.id}>
+        <label className="unit-field"><span>From</span><select key={`${category.id}-from`} value={fromId} onChange={(event) => setFromId(event.target.value)}>{category.units.map((unit) => <option key={unit.id} value={unit.id}>{unit.label} ({unit.symbol})</option>)}</select><div className="unit-input-wrap"><input inputMode="decimal" type="number" value={input} onChange={(event) => setInput(event.target.value)} aria-label={`Value in ${fromUnit.label}`} /><b>{fromUnit.symbol}</b></div></label>
         <button className="unit-swap" type="button" onClick={swap} aria-label="Swap units">⇅</button>
-        <label className="unit-field"><span>To</span><select value={toId} onChange={(event) => setToId(event.target.value)}>{category.units.map((unit) => <option key={unit.id} value={unit.id}>{unit.label} ({unit.symbol})</option>)}</select><div className="unit-output-wrap"><strong>{formatValue(output)}</strong><b>{toUnit.symbol}</b></div></label>
+        <label className="unit-field"><span>To</span><select key={`${category.id}-to`} value={toId} onChange={(event) => setToId(event.target.value)}>{category.units.map((unit) => <option key={unit.id} value={unit.id}>{unit.label} ({unit.symbol})</option>)}</select><div className="unit-output-wrap"><strong>{formatValue(output)}</strong><b>{toUnit.symbol}</b></div></label>
       </div>
       <p className="unit-converter-note">{input || '0'} {fromUnit.symbol} = {formatValue(output)} {toUnit.symbol}</p>
     </section>
