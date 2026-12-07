@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { type CSSProperties, useState } from 'react';
 import { PLANETS, PLANET_IMAGES, type Planet, planetMetrics, weightOnPlanet } from '../lib/astronomy';
 
 const formatNumber = (value: number, digits = 2) =>
@@ -121,7 +121,7 @@ export function PlanetDetailView({ planet, onBack }: { planet: Planet; onBack: (
   return (
     <main className="planet-detail-page">
       <button className="page-back" type="button" onClick={onBack}>← All planets</button>
-      <section className="planet-detail-hero">
+      <section className="planet-detail-hero" style={{ '--planet-detail-image': `url("${image.src}")` } as CSSProperties}>
         <figure className="planet-detail-visual">
           <img className="planet-detail-photo" src={image.src} alt={image.alt} />
           <figcaption>Image: {image.credit} · <a href={image.sourceUrl} target="_blank" rel="noreferrer">Source</a></figcaption>

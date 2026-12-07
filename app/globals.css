@@ -2374,3 +2374,18 @@ html:not([data-theme="dark"]) .calc-weight { background: linear-gradient(145deg,
   .calculator-key { min-height: 70px; }
   .calculator-hint { margin-bottom: -9px; }
 }
+
+
+
+/* Immersive planet detail banners */
+.planet-detail-hero { isolation: isolate; overflow: hidden; }
+.planet-detail-hero::before { position: absolute; z-index: -2; inset: -28px; content: ''; background-image: var(--planet-detail-image); background-position: center; background-size: cover; filter: blur(22px) saturate(1.18); opacity: .58; transform: scale(1.08); }
+.planet-detail-hero::after { position: absolute; z-index: -1; inset: 0; content: ''; background: linear-gradient(90deg, rgba(9, 20, 42, .97) 0%, rgba(12, 27, 54, .82) 46%, rgba(16, 31, 57, .5) 100%), radial-gradient(circle at 82% 40%, rgba(94, 177, 255, .23), transparent 35%); }
+.planet-detail-hero > * { position: relative; }
+.planet-detail-visual, .planet-detail-copy { z-index: 1; }
+.planet-detail-photo { background: rgba(3, 5, 11, .4); }
+html:not([data-theme="dark"]) .planet-detail-hero::before { opacity: .3; filter: blur(25px) saturate(1.1); }
+html:not([data-theme="dark"]) .planet-detail-hero::after { background: linear-gradient(90deg, rgba(232, 242, 255, .95) 0%, rgba(235, 241, 255, .8) 48%, rgba(244, 247, 255, .58) 100%), radial-gradient(circle at 82% 40%, rgba(104, 170, 255, .2), transparent 35%); }
+@media (max-width: 520px) {
+  .planet-detail-hero::before { filter: blur(18px) saturate(1.14); opacity: .48; }
+}
