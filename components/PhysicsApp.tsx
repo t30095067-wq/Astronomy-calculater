@@ -11,6 +11,16 @@ import CalculatorView from './CalculatorView';
 
 type AppView = 'home' | 'astronomy' | 'planet' | 'physics' | 'calculator' | 'profile';
 
+const ABOUT_FEATURES = [
+  { icon: '✦', title: 'Astronomy Calculations', text: 'Explore astronomical concepts and solve space-related mathematical problems.' },
+  { icon: '⌗', title: 'Physics Calculator', text: 'Calculate velocity, acceleration, displacement, force, momentum, energy, and much more.' },
+  { icon: '↗', title: 'Motion Calculations', text: 'Solve linear motion, rotational motion, circular motion, and free-fall problems.' },
+  { icon: '⚛', title: 'Modern Physics', text: 'Calculate problems related to quantum physics, relativity, photoelectric effects, and other modern physics topics.' },
+  { icon: '⇄', title: 'Unit Converter', text: 'Convert different scientific and physical units quickly and easily.' },
+  { icon: 'ƒx', title: 'Scientific Formulas', text: 'Access useful formulas and mathematical relationships.' },
+  { icon: '✓', title: 'Accurate Results', text: 'Get calculated results with clear mathematical steps.' },
+];
+
 export default function PhysicsApp() {
   const [view, setView] = useState<AppView>('home');
   const [topicId, setTopicId] = useState('gravitation');
@@ -217,7 +227,7 @@ export default function PhysicsApp() {
               </div>
             </section>
 
-            <button className="profile-about-button" type="button" onClick={() => setInfoOpen(true)}>ⓘ About AstroCalc</button>
+            <button className="profile-about-button" type="button" onClick={() => setInfoOpen(true)}>ⓘ About App</button>
           </section>
         </main>
       )}
@@ -236,12 +246,53 @@ export default function PhysicsApp() {
 
       {infoOpen && (
         <div className="utility-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) setInfoOpen(false); }}>
-          <section className="utility-dialog" role="dialog" aria-modal="true" aria-labelledby="about-title">
+          <section className="utility-dialog about-dialog" role="dialog" aria-modal="true" aria-labelledby="about-title">
             <button className="utility-close" type="button" aria-label="Close information" onClick={() => setInfoOpen(false)}>×</button>
-            <span className="eyebrow">ASTROCALC LEARNING LAB</span>
-            <h2 id="about-title">About AstroCalc</h2>
-            <p>Astronomy calculators and physics tools for exploring the universe.</p>
-            <button className="utility-done" type="button" onClick={() => setInfoOpen(false)}>Done</button>
+            <header className="about-hero">
+              <img src="/space-horizon.webp" alt="" aria-hidden="true" />
+              <div className="about-hero-copy">
+                <span className="about-kicker">🌌 ABOUT ASTRONOMY CALCULATOR</span>
+                <h2 id="about-title">About Astronomy Calculator</h2>
+                <p>Astronomy Calculator is an all-in-one scientific calculation tool designed to make physics, astronomy, and scientific computations easier, faster, and more accurate.</p>
+              </div>
+            </header>
+            <div className="about-content">
+              <p className="about-intro">Whether you are a student, teacher, science enthusiast, or researcher, this application provides useful tools to solve scientific problems, explore physical concepts, and understand the universe through calculations.</p>
+
+              <section className="about-section" aria-labelledby="about-features-title">
+                <h3 id="about-features-title"><span aria-hidden="true">🚀</span> KEY FEATURES</h3>
+                <div className="about-feature-grid">
+                  {ABOUT_FEATURES.map((feature, index) => (
+                    <article className="about-feature-card" key={feature.title}>
+                      <span className="about-feature-icon" aria-hidden="true">{feature.icon}</span>
+                      <div><span className="about-feature-number">{String(index + 1).padStart(2, '0')}</span><h4>{feature.title}</h4><p>{feature.text}</p></div>
+                    </article>
+                  ))}
+                </div>
+              </section>
+
+              <section className="about-section about-mission" aria-labelledby="about-mission-title">
+                <h3 id="about-mission-title"><span aria-hidden="true">🎯</span> OUR MISSION</h3>
+                <p>Our mission is to make science and scientific calculations accessible to everyone by bringing powerful calculation tools into one simple application.</p>
+              </section>
+
+              <section className="about-section" aria-labelledby="about-team-title">
+                <h3 id="about-team-title"><span aria-hidden="true">👨‍💻</span> DEVELOPER &amp; TEAM</h3>
+                <div className="about-team-grid">
+                  <div><span>DEVELOPER</span><strong>Temesgen Bekele</strong></div>
+                  <div><span>DEVELOPMENT TEAM</span><strong>Astronomy Calculator Development Team</strong></div>
+                </div>
+                <div className="about-club"><span>SCIENCE CLUB</span><strong>ETHIO COSMOS <span aria-hidden="true">🌌</span></strong></div>
+              </section>
+
+              <section className="about-section about-vision" aria-labelledby="about-vision-title">
+                <h3 id="about-vision-title">OUR VISION</h3>
+                <p>Exploring the universe through science, technology, mathematics, and innovation.</p>
+              </section>
+
+              <blockquote className="about-motto"><span aria-hidden="true">✦</span><div><span>OUR MOTTO</span><strong>“Explore the Universe. Calculate Everything.”</strong></div></blockquote>
+              <button className="utility-done about-done" type="button" onClick={() => setInfoOpen(false)}>Done</button>
+            </div>
           </section>
         </div>
       )}
