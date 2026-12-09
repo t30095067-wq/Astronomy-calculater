@@ -279,7 +279,6 @@ export default function PhysicsApp() {
               <section className="about-section" aria-labelledby="about-team-title">
                 <h3 id="about-team-title"><span aria-hidden="true">👨‍💻</span> DEVELOPER &amp; TEAM</h3>
                 <div className="about-team-grid">
-                  <div><span>DEVELOPER</span><strong>Temesgen Bekele</strong></div>
                   <div><span>DEVELOPMENT TEAM</span><strong>Astronomy Calculator Development Team</strong></div>
                 </div>
                 <div className="about-club"><span>SCIENCE CLUB</span><strong>ETHIO COSMOS <span aria-hidden="true">🌌</span></strong></div>
