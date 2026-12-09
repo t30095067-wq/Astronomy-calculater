@@ -96,7 +96,7 @@ export default function PhysicsApp() {
       <header className="header">
         <div className="header-inner">
           <div className="brand">
-            <div className="brand-mark" aria-hidden="true">🪐</div>
+            <img className="brand-mark" src="/icon-512.png" alt="" aria-hidden="true" />
             <div>
               <div className="brand-title">Astro<span>Calc</span></div>
               <div className="brand-sub">Astronomy &amp; physics learning lab</div>
