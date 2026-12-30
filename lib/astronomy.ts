@@ -133,6 +133,20 @@ export function findMoon(moonId: string): Moon | undefined {
   return MOONS.find((moon) => moon.id === moonId);
 }
 
+export const MOON_IMAGES: Record<string, { src: string; alt: string; credit: string; sourceUrl: string }> = {
+  moon: { src: '/moons/moon.jpg', alt: 'Apollo 11 photograph of the lunar surface with astronaut Buzz Aldrin', credit: 'NASA photo AS11-40-5903; Neil A. Armstrong', sourceUrl: 'https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?mission=AS11&roll=40&frame=5903' },
+  io: { src: '/moons/io.jpg', alt: 'Galileo spacecraft global color mosaic of Jupiter’s volcanic moon Io', credit: 'NASA / JPL / University of Arizona', sourceUrl: 'https://science.nasa.gov/resource/global-image-of-io-true-color/' },
+  europa: { src: '/moons/europa.jpg', alt: 'Galileo spacecraft close-up of Europa’s bright icy ridged plains', credit: 'NASA / JPL', sourceUrl: 'https://www.jpl.nasa.gov/images/pia01178-high-resolution-image-of-europas-ridged-plains/' },
+  ganymede: { src: '/moons/ganymede.jpg', alt: 'Voyager 1 photograph of Ganymede’s ray craters and cratered terrain', credit: 'NASA / JPL', sourceUrl: 'https://science.nasa.gov/photojournal/ganymede-high-resolution/' },
+  callisto: { src: '/moons/callisto.jpg', alt: 'Galileo spacecraft global color view of Callisto’s heavily cratered surface', credit: 'NASA / JPL / DLR', sourceUrl: 'https://science.nasa.gov/resource/global-callisto-in-color/' },
+  mimas: { src: '/moons/mimas.jpg', alt: 'Cassini spacecraft image of Mimas in front of Saturn’s rings', credit: 'NASA / JPL / Space Science Institute', sourceUrl: 'https://science.nasa.gov/resource/mimas-and-rings-raw-image/' },
+  enceladus: { src: '/moons/enceladus.jpg', alt: 'Cassini visible-light photograph of Enceladus’ icy surface', credit: 'NASA / JPL-Caltech / Space Science Institute', sourceUrl: 'https://www.nasa.gov/image-article/brilliant-enceladus/' },
+  rhea: { src: '/moons/rhea.jpg', alt: 'Cassini natural-color view of Rhea’s cratered trailing hemisphere', credit: 'NASA / JPL / Space Science Institute', sourceUrl: 'https://www.jpl.nasa.gov/images/pia06578-rhea-in-natural-color/' },
+  titan: { src: '/moons/titan.jpg', alt: 'Cassini near-infrared view of Titan beneath its hazy atmosphere', credit: 'NASA / JPL / Space Science Institute', sourceUrl: 'https://www.jpl.nasa.gov/images/pia06228-cassinis-views-of-titan-monochrome-view/' },
+  iapetus: { src: '/moons/iapetus.jpg', alt: 'Cassini views showing Iapetus’ contrasting dark and bright hemispheres', credit: 'NASA / JPL / Space Science Institute', sourceUrl: 'https://www.jpl.nasa.gov/images/pia11690-global-view-of-iapetus-dichotomy/' },
+  triton: { src: '/moons/triton.jpg', alt: 'Voyager 2 color photograph of Neptune’s moon Triton', credit: 'NASA / JPL', sourceUrl: 'https://www.jpl.nasa.gov/images/pia02211-triton/' },
+};
+
 export const PLANET_IMAGES: Record<string, { src: string; alt: string; credit: string; sourceUrl: string }> = {
   mercury: {
     src: "/planets/mercury.webp",

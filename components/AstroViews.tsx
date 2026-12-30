@@ -1,7 +1,7 @@
 'use client';
 
 import { type CSSProperties, useState } from 'react';
-import { MOONS, PLANETS, PLANET_IMAGES, type Moon, type Planet, moonMetrics, planetMetrics, weightOnMoon, weightOnPlanet } from '../lib/astronomy';
+import { MOONS, MOON_IMAGES, PLANETS, PLANET_IMAGES, type Moon, type Planet, moonMetrics, planetMetrics, weightOnMoon, weightOnPlanet } from '../lib/astronomy';
 
 const formatNumber = (value: number, digits = 2) =>
   new Intl.NumberFormat('en-US', { maximumFractionDigits: digits }).format(value);
@@ -116,13 +116,18 @@ export function AstronomyView({
           <p>Moon calculators for Earth, Jupiter, Saturn, and Neptune</p>
         </header>
         <div className="moon-grid">
-          {MOONS.map((moon) => (
-            <button className="moon-card" key={moon.id} type="button" onClick={() => onSelectMoon(moon.id)}>
-              <span className="moon-orb" style={{ '--moon-color': moon.displayColor } as CSSProperties} aria-hidden="true" />
-              <span className="moon-card-copy"><strong>{moon.name}</strong><small>{moon.parentName} moon</small></span>
-              <span className="moon-card-arrow" aria-hidden="true">→</span>
-            </button>
-          ))}
+          {MOONS.map((moon) => {
+            const image = MOON_IMAGES[moon.id];
+            return (
+              <button className="moon-card" key={moon.id} type="button" onClick={() => onSelectMoon(moon.id)}>
+                <img className="moon-card-photo" src={image.src} alt={image.alt} loading="lazy" />
+                <span className="moon-card-footer">
+                  <span className="moon-card-copy"><strong>{moon.name}</strong><small>{moon.parentName} moon</small></span>
+                  <span className="moon-card-arrow" aria-hidden="true">→</span>
+                </span>
+              </button>
+            );
+          })}
         </div>
       </section>
     </main>
@@ -196,12 +201,16 @@ export function MoonDetailView({ moon, onBack }: { moon: Moon; onBack: () => voi
   const massKg = Math.max(0, Number(massInput) || 0);
   const metrics = moonMetrics(moon);
   const weightN = weightOnMoon(massKg, moon);
+  const image = MOON_IMAGES[moon.id];
 
   return (
     <main className="planet-detail-page moon-detail-page">
       <button className="page-back" type="button" onClick={onBack}>← All planets and moons</button>
-      <section className="planet-detail-hero moon-detail-hero" style={{ '--planet-color': moon.displayColor } as CSSProperties}>
-        <div className="moon-detail-visual" aria-hidden="true"><span className="moon-detail-orb" /></div>
+      <section className="planet-detail-hero moon-detail-hero">
+        <figure className="moon-detail-visual">
+          <img className="moon-detail-photo" src={image.src} alt={image.alt} />
+          <figcaption>Image: {image.credit} · <a href={image.sourceUrl} target="_blank" rel="noreferrer">Source</a></figcaption>
+        </figure>
         <div className="planet-detail-copy">
           <span className="eyebrow">{moon.parentName.toUpperCase()} MOON CALCULATOR</span>
           <h1>{moon.name}</h1>
