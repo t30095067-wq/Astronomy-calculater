@@ -10,6 +10,18 @@ export type Planet = {
   readonly orbitalPeriodDays: number;
 };
 
+export type Moon = {
+  readonly id: string;
+  readonly name: string;
+  readonly parentName: string;
+  readonly description: string;
+  readonly displayColor: string;
+  readonly radiusKm: number;
+  readonly massKg: number;
+  readonly orbitalRadiusKm: number;
+  readonly orbitalPeriodDays: number;
+};
+
 export const PLANETS = [
   {
     id: "mercury",
@@ -101,6 +113,26 @@ export const PLANETS = [
   },
 ] as const satisfies readonly Planet[];
 
+// Masses and mean radii use JPL satellite physical parameters (mass derived
+// from GM); orbital distances and periods use NASA/JPL satellite tables.
+export const MOONS = [
+  { id: 'moon', name: 'Moon', parentName: 'Earth', description: "Earth's only natural satellite.", displayColor: '#b8becb', radiusKm: 1737.4, massKg: 7.346e22, orbitalRadiusKm: 384400, orbitalPeriodDays: 27.3217 },
+  { id: 'io', name: 'Io', parentName: 'Jupiter', description: 'A volcanically active Galilean moon.', displayColor: '#e5bf65', radiusKm: 1821.49, massKg: 8.9319e22, orbitalRadiusKm: 421800, orbitalPeriodDays: 1.769138 },
+  { id: 'europa', name: 'Europa', parentName: 'Jupiter', description: 'An icy moon with a likely subsurface ocean.', displayColor: '#c5a98b', radiusKm: 1560.8, massKg: 4.800e22, orbitalRadiusKm: 671100, orbitalPeriodDays: 3.551181 },
+  { id: 'ganymede', name: 'Ganymede', parentName: 'Jupiter', description: 'The largest moon in the Solar System.', displayColor: '#a58f7c', radiusKm: 2631.2, massKg: 1.4819e23, orbitalRadiusKm: 1070400, orbitalPeriodDays: 7.154553 },
+  { id: 'callisto', name: 'Callisto', parentName: 'Jupiter', description: 'A heavily cratered outer Galilean moon.', displayColor: '#8b7869', radiusKm: 2410.3, massKg: 1.0759e23, orbitalRadiusKm: 1882700, orbitalPeriodDays: 16.689017 },
+  { id: 'mimas', name: 'Mimas', parentName: 'Saturn', description: 'A small icy moon known for its large impact crater.', displayColor: '#bbc4cf', radiusKm: 198.2, massKg: 3.75e19, orbitalRadiusKm: 185520, orbitalPeriodDays: 0.9424218 },
+  { id: 'enceladus', name: 'Enceladus', parentName: 'Saturn', description: 'An icy moon that releases water-rich plumes.', displayColor: '#e0e9ef', radiusKm: 252.1, massKg: 1.08e20, orbitalRadiusKm: 238020, orbitalPeriodDays: 1.370218 },
+  { id: 'rhea', name: 'Rhea', parentName: 'Saturn', description: 'Saturn’s second-largest moon, made mostly of ice.', displayColor: '#bec2c4', radiusKm: 763.5, massKg: 2.3057e21, orbitalRadiusKm: 527040, orbitalPeriodDays: 4.5175 },
+  { id: 'titan', name: 'Titan', parentName: 'Saturn', description: 'A hazy world with lakes and rivers of liquid hydrocarbons.', displayColor: '#d39b56', radiusKm: 2574.76, massKg: 1.3455e23, orbitalRadiusKm: 1221870, orbitalPeriodDays: 15.945421 },
+  { id: 'iapetus', name: 'Iapetus', parentName: 'Saturn', description: 'A distant Saturnian moon with striking light and dark hemispheres.', displayColor: '#817767', radiusKm: 734.3, massKg: 1.805e21, orbitalRadiusKm: 3560850, orbitalPeriodDays: 79.330183 },
+  { id: 'triton', name: 'Triton', parentName: 'Neptune', description: 'Neptune’s large moon, orbiting in the opposite direction to Neptune’s rotation.', displayColor: '#b9c8cb', radiusKm: 1352.6, massKg: 2.139e22, orbitalRadiusKm: 354760, orbitalPeriodDays: 5.876854 },
+] as const satisfies readonly Moon[];
+
+export function findMoon(moonId: string): Moon | undefined {
+  return MOONS.find((moon) => moon.id === moonId);
+}
+
 export const PLANET_IMAGES: Record<string, { src: string; alt: string; credit: string; sourceUrl: string }> = {
   mercury: {
     src: "/planets/mercury.webp",
@@ -184,4 +216,16 @@ export function planetMetrics(planet: Planet): {
 
 export function weightOnPlanet(massKg: number, planet: Planet): number {
   return massKg * planetMetrics(planet).surfaceGravityMs2;
+}
+
+export function moonMetrics(moon: Moon): { surfaceGravityMs2: number; escapeVelocityMs: number } {
+  const radiusMeters = moon.radiusKm * 1_000;
+  return {
+    surfaceGravityMs2: (GRAVITATIONAL_CONSTANT * moon.massKg) / radiusMeters ** 2,
+    escapeVelocityMs: Math.sqrt((2 * GRAVITATIONAL_CONSTANT * moon.massKg) / radiusMeters),
+  };
+}
+
+export function weightOnMoon(massKg: number, moon: Moon): number {
+  return massKg * moonMetrics(moon).surfaceGravityMs2;
 }

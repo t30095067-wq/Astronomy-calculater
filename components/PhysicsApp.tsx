@@ -2,14 +2,14 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import { CONSTANTS, TOPICS, formulasForTopic, searchFormulas, topicById } from '../lib/formulas';
-import { PLANETS } from '../lib/astronomy';
+import { findMoon, MOONS, PLANETS } from '../lib/astronomy';
 import ConstantsModal from './ConstantsModal';
 import FormulaCard from './FormulaCard';
 import PWAInstallButton from './PWAInstallButton';
-import { AstronomyView, HomeView, PlanetDetailView } from './AstroViews';
+import { AstronomyView, HomeView, MoonDetailView, PlanetDetailView } from './AstroViews';
 import CalculatorView from './CalculatorView';
 
-type AppView = 'home' | 'astronomy' | 'planet' | 'physics' | 'calculator' | 'profile';
+type AppView = 'home' | 'astronomy' | 'planet' | 'moon' | 'physics' | 'calculator' | 'profile';
 
 const ABOUT_FEATURES = [
   { icon: '✦', title: 'Astronomy Calculations', text: 'Explore astronomical concepts and solve space-related mathematical problems.' },
@@ -31,6 +31,7 @@ export default function PhysicsApp() {
   const [theme, setTheme] = useState<'dark' | 'light'>('dark');
   const [selectedFormulaId, setSelectedFormulaId] = useState<string | null>(null);
   const [selectedPlanetId, setSelectedPlanetId] = useState('earth');
+  const [selectedMoonId, setSelectedMoonId] = useState('moon');
   const [studentName, setStudentName] = useState('Student');
 
   const selectedPlanet = PLANETS.find((planet) => planet.id === selectedPlanetId) ?? PLANETS[2];
@@ -40,7 +41,7 @@ export default function PhysicsApp() {
   const topicFormulas = useMemo(() => formulasForTopic(topicId), [topicId]);
   const availableFormulas = searching ? results : topicFormulas;
   const selectedFormula = availableFormulas.find((formula) => formula.id === selectedFormulaId) ?? availableFormulas[0];
-  const homeSectionActive = view === 'home' || view === 'astronomy' || view === 'planet';
+  const homeSectionActive = view === 'home' || view === 'astronomy' || view === 'planet' || view === 'moon';
 
   useEffect(() => {
     const savedTheme = window.localStorage.getItem('astrocalc-theme');
@@ -94,6 +95,12 @@ export default function PhysicsApp() {
     if (!PLANETS.some((planet) => planet.id === planetId)) return;
     setSelectedPlanetId(planetId);
     openView('planet');
+  };
+
+  const selectMoon = (moonId: string) => {
+    if (!MOONS.some((moon) => moon.id === moonId)) return;
+    setSelectedMoonId(moonId);
+    openView('moon');
   };
 
   const saveStudentName = (value: string) => {
@@ -165,8 +172,9 @@ export default function PhysicsApp() {
       </aside>
 
       {view === 'home' && <HomeView onAstronomy={() => openView('astronomy')} onPhysics={openPhysicsTopic} query={query} onQueryChange={setQuery} onSearch={searchFromHome} onSeeAll={() => setDrawerOpen(true)} />}
-      {view === 'astronomy' && <AstronomyView onBack={() => openView('home')} onSelectPlanet={selectPlanet} />}
+      {view === 'astronomy' && <AstronomyView onBack={() => openView('home')} onSelectPlanet={selectPlanet} onSelectMoon={selectMoon} />}
       {view === 'planet' && <PlanetDetailView planet={selectedPlanet} onBack={() => openView('astronomy')} />}
+      {view === 'moon' && <MoonDetailView moon={findMoon(selectedMoonId) ?? MOONS[0]} onBack={() => openView('astronomy')} />}
       {view === 'calculator' && <CalculatorView onBack={() => openView('astronomy')} />}
 
       {view === 'physics' && (

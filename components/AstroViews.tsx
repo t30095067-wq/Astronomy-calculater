@@ -1,7 +1,7 @@
 'use client';
 
 import { type CSSProperties, useState } from 'react';
-import { PLANETS, PLANET_IMAGES, type Planet, planetMetrics, weightOnPlanet } from '../lib/astronomy';
+import { MOONS, PLANETS, PLANET_IMAGES, type Moon, type Planet, moonMetrics, planetMetrics, weightOnMoon, weightOnPlanet } from '../lib/astronomy';
 
 const formatNumber = (value: number, digits = 2) =>
   new Intl.NumberFormat('en-US', { maximumFractionDigits: digits }).format(value);
@@ -78,16 +78,19 @@ export function HomeView({
 export function AstronomyView({
   onBack,
   onSelectPlanet,
+  onSelectMoon,
 }: {
   onBack: () => void;
   onSelectPlanet: (planetId: string) => void;
+  onSelectMoon: (moonId: string) => void;
 }) {
   return (
     <main className="object-page">
       <button className="page-back" type="button" onClick={onBack}>← Home</button>
       <header className="object-intro">
         <span className="eyebrow">ASTRONOMY CALCULATOR</span>
-        <h1>Choose a planet</h1>
+        <h1>Choose a world</h1>
+        <p>Select a planet or one of the best-known natural moons.</p>
       </header>
       <div className="planet-grid object-grid">
         {PLANETS.map((planet) => {
@@ -107,6 +110,21 @@ export function AstronomyView({
           );
         })}
       </div>
+      <section className="moon-selection" aria-labelledby="moon-selection-title">
+        <header className="moon-selection-heading">
+          <div><span className="eyebrow">NATURAL SATELLITES</span><h2 id="moon-selection-title">Famous moons</h2></div>
+          <p>Moon calculators for Earth, Jupiter, Saturn, and Neptune</p>
+        </header>
+        <div className="moon-grid">
+          {MOONS.map((moon) => (
+            <button className="moon-card" key={moon.id} type="button" onClick={() => onSelectMoon(moon.id)}>
+              <span className="moon-orb" style={{ '--moon-color': moon.displayColor } as CSSProperties} aria-hidden="true" />
+              <span className="moon-card-copy"><strong>{moon.name}</strong><small>{moon.parentName} moon</small></span>
+              <span className="moon-card-arrow" aria-hidden="true">→</span>
+            </button>
+          ))}
+        </div>
+      </section>
     </main>
   );
 }
@@ -169,6 +187,43 @@ export function PlanetDetailView({ planet, onBack }: { planet: Planet; onBack: (
           </article>
         </div>
       </section>
+    </main>
+  );
+}
+
+export function MoonDetailView({ moon, onBack }: { moon: Moon; onBack: () => void }) {
+  const [massInput, setMassInput] = useState('60');
+  const massKg = Math.max(0, Number(massInput) || 0);
+  const metrics = moonMetrics(moon);
+  const weightN = weightOnMoon(massKg, moon);
+
+  return (
+    <main className="planet-detail-page moon-detail-page">
+      <button className="page-back" type="button" onClick={onBack}>← All planets and moons</button>
+      <section className="planet-detail-hero moon-detail-hero" style={{ '--planet-color': moon.displayColor } as CSSProperties}>
+        <div className="moon-detail-visual" aria-hidden="true"><span className="moon-detail-orb" /></div>
+        <div className="planet-detail-copy">
+          <span className="eyebrow">{moon.parentName.toUpperCase()} MOON CALCULATOR</span>
+          <h1>{moon.name}</h1>
+          <p>{moon.description}</p>
+          <span className="planet-distance">Orbits {moon.parentName} · {formatNumber(moon.orbitalRadiusKm, 0)} km average distance</span>
+        </div>
+      </section>
+      <section className="planet-facts" aria-label={`${moon.name} facts`}>
+        <div className="planet-fact"><span>Mass</span><strong>{moon.massKg.toExponential(3)} kg</strong></div>
+        <div className="planet-fact"><span>Mean radius</span><strong>{formatNumber(moon.radiusKm, 2)} km</strong></div>
+        <div className="planet-fact"><span>Orbital period</span><strong>{formatNumber(moon.orbitalPeriodDays, 3)} days</strong></div>
+      </section>
+      <section className="planet-calculations">
+        <div className="detail-section-heading"><span className="eyebrow">YOUR {moon.name.toUpperCase()} LAB</span><h2>Calculate with this moon</h2></div>
+        <div className="planet-calc-grid">
+          <article className="planet-calc-card calc-gravity"><span className="calc-card-icon" aria-hidden="true">✦</span><span className="calc-card-label">SURFACE GRAVITY</span><strong>{formatNumber(metrics.surfaceGravityMs2, 3)} <small>m/s²</small></strong></article>
+          <article className="planet-calc-card calc-escape"><span className="calc-card-icon" aria-hidden="true">↗</span><span className="calc-card-label">ESCAPE SPEED</span><strong>{formatNumber(metrics.escapeVelocityMs / 1000, 3)} <small>km/s</small></strong></article>
+          <article className="planet-calc-card calc-orbit"><span className="calc-card-icon" aria-hidden="true">◌</span><span className="calc-card-label">ORBITAL PERIOD</span><strong>{formatNumber(moon.orbitalPeriodDays, 3)} <small>days</small></strong><p>Time to complete one orbit around {moon.parentName}.</p></article>
+          <article className="planet-calc-card calc-weight"><span className="calc-card-icon" aria-hidden="true">⚖</span><span className="calc-card-label">YOUR WEIGHT HERE</span><label className="weight-input-label" htmlFor="moon-mass">Enter your mass</label><div className="weight-input"><input id="moon-mass" type="number" min="0" step="0.1" value={massInput} onChange={(event) => setMassInput(event.target.value)} /><span>kg</span></div><div className="weight-answer" aria-live="polite"><strong>{formatNumber(weightN, 2)}</strong><span>newtons</span></div></article>
+        </div>
+      </section>
+      <p className="planet-calculation-note">Masses use JPL satellite GM values; mean radii and orbital data are from JPL/NASA references. Gravity and escape speed are calculated from mass and mean radius.</p>
     </main>
   );
 }

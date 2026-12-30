@@ -1,4 +1,4 @@
-import { PLANETS, planetMetrics, weightOnPlanet } from '../lib/astronomy';
+import { MOONS, moonMetrics, PLANETS, planetMetrics, weightOnMoon, weightOnPlanet } from '../lib/astronomy';
 
 let passed = 0;
 const failures: string[] = [];
@@ -30,6 +30,24 @@ for (const planet of PLANETS) {
   check(Number.isFinite(metrics.orbitalPeriodYears) && metrics.orbitalPeriodYears > 0, `${planet.name} orbital period is positive and finite`);
   const keplerYears = Math.sqrt(planet.orbitalRadiusAU ** 3);
   check(near(metrics.orbitalPeriodYears, keplerYears, 0.02), `${planet.name} orbital period agrees with Kepler's third law`);
+}
+
+const earthMoon = MOONS.find((moon) => moon.id === 'moon');
+if (!earthMoon) throw new Error("Earth's Moon is missing from the moon dataset");
+const earthMoonMetrics = moonMetrics(earthMoon);
+check(near(earthMoonMetrics.surfaceGravityMs2, 1.62, 0.03), "Earth's Moon surface gravity is near 1.62 m/s²");
+check(near(earthMoonMetrics.escapeVelocityMs, 2380, 40), "Earth's Moon escape speed is near 2.38 km/s");
+check(near(earthMoon.orbitalPeriodDays, 27.3217, 0.001), "Earth's Moon period is about 27.32 days");
+check(near(weightOnMoon(60, earthMoon), 97.2, 2), "60 kg on Earth's Moon weighs near 97.2 N");
+
+check(MOONS.length === 11, 'the moon list remains a concise set of famous moons');
+for (const moon of MOONS) {
+  const metrics = moonMetrics(moon);
+  check(Number.isFinite(moon.massKg) && moon.massKg > 0, `${moon.name} mass is positive and finite`);
+  check(Number.isFinite(moon.orbitalRadiusKm) && moon.orbitalRadiusKm > 0, `${moon.name} orbital distance is positive and finite`);
+  check(Number.isFinite(moon.orbitalPeriodDays) && moon.orbitalPeriodDays > 0, `${moon.name} orbital period is positive and finite`);
+  check(Number.isFinite(metrics.surfaceGravityMs2) && metrics.surfaceGravityMs2 > 0, `${moon.name} surface gravity is positive and finite`);
+  check(Number.isFinite(metrics.escapeVelocityMs) && metrics.escapeVelocityMs > 0, `${moon.name} escape speed is positive and finite`);
 }
 
 if (failures.length) {

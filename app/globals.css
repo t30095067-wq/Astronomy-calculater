@@ -1838,12 +1838,31 @@ body {
 .planet-card-photo { display: block; width: 100%; height: 160px; margin-bottom: 12px; border-radius: 12px; background: #03050b; object-fit: contain; }
 .object-grid .planet-name { font-size: 16px; }
 .object-grid .planet-desc { font-size: 11px; }
+.moon-selection { margin-top: 36px; }
+.moon-selection-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 13px; }
+.moon-selection-heading h2 { margin: 4px 0 0; font-size: 24px; letter-spacing: -.04em; }
+.moon-selection-heading p { margin: 0; color: var(--muted); font-size: 11px; }
+.moon-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; }
+.moon-card { display: flex; min-width: 0; align-items: center; gap: 12px; padding: 13px; border: 1px solid var(--border); border-radius: 15px; background: var(--surface); color: var(--text); text-align: left; box-shadow: 0 7px 20px rgba(28,38,80,.04); transition: transform .15s ease,border-color .15s ease; }
+.moon-card:hover { transform: translateY(-2px); border-color: var(--accent); }
+.moon-card:focus-visible { outline: 3px solid #8784ff; outline-offset: 2px; }
+.moon-orb { width: 38px; height: 38px; flex: none; border-radius: 50%; background: radial-gradient(circle at 32% 27%,rgba(255,255,255,.85),transparent 29%),var(--moon-color); box-shadow: inset -7px -6px 10px rgba(10,15,30,.25),0 4px 10px rgba(10,15,30,.12); }
+.moon-card-copy { display: flex; min-width: 0; flex-direction: column; }
+.moon-card-copy strong { overflow: hidden; font-size: 13px; text-overflow: ellipsis; white-space: nowrap; }
+.moon-card-copy small { color: var(--muted); font-size: 10px; }
+.moon-card-arrow { margin-left: auto; color: var(--accent); font-size: 17px; }
+.moon-detail-hero { --planet-color: #bdc7d0; }
+.moon-detail-visual { display: grid; width: min(32%,245px); min-width: 150px; height: 170px; flex: none; place-items: center; overflow: hidden; border: 1px solid var(--border); border-radius: 15px; background: radial-gradient(circle at 50% 45%,#243655,#080d1a 70%); }
+.moon-detail-orb { width: 108px; height: 108px; border-radius: 50%; background: radial-gradient(circle at 30% 25%,rgba(255,255,255,.85),transparent 23%),radial-gradient(circle at 70% 72%,rgba(12,17,34,.45),transparent 48%),var(--planet-color); box-shadow: inset -15px -12px 21px rgba(5,9,20,.3),0 0 24px color-mix(in srgb,var(--planet-color) 34%,transparent); }
+html[data-theme="dark"] .moon-card { border-color: var(--border); background: var(--surface); color: var(--text); }
+html[data-theme="dark"] .moon-detail-visual { border-color: var(--border); }
 .planet-detail-hero { min-height: 220px; gap: 24px; background: linear-gradient(135deg, #fff, #f2f3ff); }
 .planet-detail-visual { display: flex; width: min(32%, 245px); min-width: 150px; flex: none; flex-direction: column; align-items: center; margin: 0; }
 .planet-detail-photo { display: block; width: 100%; height: 170px; border-radius: 15px; background: #03050b; object-fit: contain; }
 .planet-detail-visual figcaption { margin-top: 5px; color: var(--muted); font-size: 9px; text-align: center; }
 .planet-detail-visual figcaption a { color: var(--accent); }
 @media (max-width: 760px) {
+  .moon-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .home-page { padding: 18px 14px calc(108px + env(safe-area-inset-bottom)); }
   .home-banner { min-height: 108px; padding: 14px 16px; border-radius: 16px; }
   .home-banner--welcome { min-height: 116px; }
@@ -1854,6 +1873,15 @@ body {
   .planet-detail-photo { height: 120px; }
 }
 @media (max-width: 520px) {
+  .moon-selection-heading { align-items: flex-start; flex-direction: column; gap: 4px; }
+  .moon-selection-heading h2 { font-size: 21px; }
+  .moon-grid { gap: 7px; }
+  .moon-card { gap: 8px; padding: 10px 8px; }
+  .moon-orb { width: 30px; height: 30px; }
+  .moon-card-copy strong { font-size: 11px; }
+  .moon-card-copy small { font-size: 9px; }
+  .moon-detail-visual { width: 34%; min-width: 100px; height: 92px; }
+  .moon-detail-orb { width: 66px; height: 66px; }
   .home-banner { min-height: 102px; padding: 12px 14px; }
   .home-banner--welcome { min-height: 108px; }
   .home-banner-image { width: 125px; }
