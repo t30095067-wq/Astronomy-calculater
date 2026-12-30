@@ -11,16 +11,6 @@ import CalculatorView from './CalculatorView';
 
 type AppView = 'home' | 'astronomy' | 'planet' | 'moon' | 'physics' | 'calculator' | 'profile';
 
-const ABOUT_FEATURES = [
-  { icon: '✦', title: 'Astronomy Calculations', text: 'Explore astronomical concepts and solve space-related mathematical problems.' },
-  { icon: '⌗', title: 'Physics Calculator', text: 'Calculate velocity, acceleration, displacement, force, momentum, energy, and much more.' },
-  { icon: '↗', title: 'Motion Calculations', text: 'Solve linear motion, rotational motion, circular motion, and free-fall problems.' },
-  { icon: '⚛', title: 'Modern Physics', text: 'Calculate problems related to quantum physics, relativity, photoelectric effects, and other modern physics topics.' },
-  { icon: '⇄', title: 'Unit Converter', text: 'Convert different scientific and physical units quickly and easily.' },
-  { icon: 'ƒx', title: 'Scientific Formulas', text: 'Access useful formulas and mathematical relationships.' },
-  { icon: '✓', title: 'Accurate Results', text: 'Get calculated results with clear mathematical steps.' },
-];
-
 export default function PhysicsApp() {
   const [view, setView] = useState<AppView>('home');
   const [topicId, setTopicId] = useState('gravitation');
@@ -219,23 +209,31 @@ export default function PhysicsApp() {
 
       {view === 'profile' && (
         <main className="profile-page">
-          <section className="profile-card">
-            <div className="profile-avatar" aria-hidden="true">🧑‍🚀</div>
-            <span className="eyebrow">PROFILE</span>
-            <h1>{studentName.trim() || 'Profile'}</h1>
-            <label htmlFor="student-name">Name</label>
-            <input id="student-name" value={studentName} onChange={(event) => saveStudentName(event.target.value)} maxLength={40} placeholder="Name" />
+          <section className="profile-card" aria-labelledby="profile-title">
+            <header className="profile-header">
+              <div className="profile-avatar" aria-hidden="true">{(studentName.trim().charAt(0) || 'S').toUpperCase()}</div>
+              <div className="profile-heading-copy"><span className="eyebrow">PERSONAL SETTINGS</span><h1 id="profile-title">Your profile</h1><p>Manage your name and app appearance.</p></div>
+            </header>
+
+            <div className="profile-name-field">
+              <label htmlFor="student-name">Display name</label>
+              <input id="student-name" value={studentName} onChange={(event) => saveStudentName(event.target.value)} maxLength={40} placeholder="Enter your name" />
+              <p>Your name is saved on this device.</p>
+            </div>
 
             <section className="profile-settings" aria-labelledby="profile-settings-title">
-              <h2 id="profile-settings-title">Settings</h2>
-              <span className="theme-choice-label">Appearance</span>
+              <div className="profile-settings-heading"><h2 id="profile-settings-title">Appearance</h2><p>Choose the theme you prefer.</p></div>
               <div className="theme-choice" role="group" aria-label="Color theme">
-                <button type="button" aria-pressed={theme === 'dark'} className={theme === 'dark' ? 'selected' : ''} onClick={() => changeTheme('dark')}><span aria-hidden="true">◐</span> Dark mode</button>
-                <button type="button" aria-pressed={theme === 'light'} className={theme === 'light' ? 'selected' : ''} onClick={() => changeTheme('light')}><span aria-hidden="true">☼</span> Light mode</button>
+                <button type="button" aria-pressed={theme === 'dark'} className={theme === 'dark' ? 'selected' : ''} onClick={() => changeTheme('dark')}><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.8A7 7 0 0 1 7.2 3.5a7.1 7.1 0 1 0 9.3 9.3Z" /></svg>Dark mode</button>
+                <button type="button" aria-pressed={theme === 'light'} className={theme === 'light' ? 'selected' : ''} onClick={() => changeTheme('light')}><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.2" /><path d="M10 1.8v2M10 16.2v2M18.2 10h-2M3.8 10h-2m14-5.8-1.4 1.4M5.6 14.4l-1.4 1.4m11.6 0-1.4-1.4M5.6 5.6 4.2 4.2" /></svg>Light mode</button>
               </div>
             </section>
 
-            <button className="profile-about-button" type="button" onClick={() => setInfoOpen(true)}>ⓘ About App</button>
+            <button className="profile-about-button" type="button" onClick={() => setInfoOpen(true)}>
+              <span className="profile-about-icon" aria-hidden="true">i</span>
+              <span className="profile-about-copy"><strong>About Astronomy Calculator</strong><small>Mission, team, and science club</small></span>
+              <span className="profile-about-arrow" aria-hidden="true">→</span>
+            </button>
           </section>
         </main>
       )}
@@ -266,18 +264,6 @@ export default function PhysicsApp() {
             </header>
             <div className="about-content">
               <p className="about-intro">Whether you are a student, teacher, science enthusiast, or researcher, this application provides useful tools to solve scientific problems, explore physical concepts, and understand the universe through calculations.</p>
-
-              <section className="about-section" aria-labelledby="about-features-title">
-                <h3 id="about-features-title"><span aria-hidden="true">🚀</span> KEY FEATURES</h3>
-                <div className="about-feature-grid">
-                  {ABOUT_FEATURES.map((feature, index) => (
-                    <article className="about-feature-card" key={feature.title}>
-                      <span className="about-feature-icon" aria-hidden="true">{feature.icon}</span>
-                      <div><span className="about-feature-number">{String(index + 1).padStart(2, '0')}</span><h4>{feature.title}</h4><p>{feature.text}</p></div>
-                    </article>
-                  ))}
-                </div>
-              </section>
 
               <section className="about-section about-mission" aria-labelledby="about-mission-title">
                 <h3 id="about-mission-title"><span aria-hidden="true">🎯</span> OUR MISSION</h3>
